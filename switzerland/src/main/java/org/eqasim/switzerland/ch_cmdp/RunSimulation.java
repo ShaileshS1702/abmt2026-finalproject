@@ -25,6 +25,10 @@ public class RunSimulation {
 	static public void main(String[] args) throws ConfigurationException, IOException {
 		// set preventwaitingtoentertraffic to y if you want to to prevent that waiting traffic has to wait for space in the link buffer
 		// this is especially important to avoid high waiting times when we cutout scenarios from a larger scenario.
+		
+		
+		String configPath = "./";
+
 		CommandLine cmd = new CommandLine.Builder(args) //
 				.requireOptions("config-path") //
 				.allowPrefixes("mode-parameter", "cost-parameter", "preventwaitingtoentertraffic", "samplingRateForPT") //

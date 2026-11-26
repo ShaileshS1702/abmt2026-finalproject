@@ -6,7 +6,7 @@ public class ZurichBikeVariables extends BikeVariables {
 	final public double euclideanDistance_km;
 
 	public ZurichBikeVariables(BikeVariables delegate, double euclideanDistance_km) {
-		super(delegate.travelTime_min);
+		super(delegate.travelTime_min, delegate.slope_pct);
 		this.euclideanDistance_km = euclideanDistance_km;
 	}
 }

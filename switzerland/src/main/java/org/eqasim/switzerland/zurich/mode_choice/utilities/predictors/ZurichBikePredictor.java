@@ -28,7 +28,7 @@ public class ZurichBikePredictor extends CachedVariablePredictor<ZurichBikeVaria
 			List<? extends PlanElement> elements) {
 		double travelTime_min = ((Leg)elements.get(0)).getTravelTime().seconds() / 60.0;
       
-		BikeVariables delegateVariables = new BikeVariables(travelTime_min);
+		BikeVariables delegateVariables = new BikeVariables(travelTime_min, 0.0);
 		double euclideanDistance_km = PredictorUtils.calculateEuclideanDistance_km(trip);
 
 		return new ZurichBikeVariables(delegateVariables, euclideanDistance_km);

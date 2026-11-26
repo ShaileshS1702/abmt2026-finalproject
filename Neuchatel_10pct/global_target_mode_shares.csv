@@ -1,0 +1,6 @@
+mode,mode_share
+bike,0.0831
+car,0.4148
+car_passenger,0.0922
+pt,0.152
+walk,0.2579

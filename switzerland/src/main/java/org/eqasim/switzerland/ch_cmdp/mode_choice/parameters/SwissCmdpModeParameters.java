@@ -40,6 +40,7 @@ public class SwissCmdpModeParameters extends SwissModeParameters {
         public double alpha_u = 0.0;
         public double betaTravelTime_u_min = 0.0;
         public double travelTimeExponent = 1.0;
+        public double betaSlope_u = 0.0;
 
         public double betaAge_u = 0.0;
         public double betaSex_u = 0.0;
@@ -215,6 +216,7 @@ public class SwissCmdpModeParameters extends SwissModeParameters {
         parameters.bike.alpha_u = 3.5927177629996963;
         parameters.bike.betaTravelTime_u_min = -3.381763673284838;
         parameters.bike.travelTimeExponent = 0.49643060880160594;
+        parameters.bike.betaSlope_u = -0.0252;
         parameters.bike.betaAge_u = 0.012469595848858433;
         parameters.bike.betaSex_u = -0.4315799671086237;
         parameters.bike.betaLowIncome_u = -0.19060846355206248;

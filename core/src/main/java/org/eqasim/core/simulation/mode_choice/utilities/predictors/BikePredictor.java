@@ -13,6 +13,6 @@ public class BikePredictor extends CachedVariablePredictor<BikeVariables> {
 	public BikeVariables predict(Person person, DiscreteModeChoiceTrip trip, List<? extends PlanElement> elements) {
 		double travelTime_min = ((Leg) elements.get(0)).getTravelTime().seconds() / 60.0;
 
-		return new BikeVariables(travelTime_min);
+		return new BikeVariables(travelTime_min, 0.0);
 	}
 }

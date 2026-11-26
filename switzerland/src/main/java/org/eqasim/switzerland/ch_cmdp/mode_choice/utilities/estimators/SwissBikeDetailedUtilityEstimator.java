@@ -43,6 +43,10 @@ public class SwissBikeDetailedUtilityEstimator extends BikeUtilityEstimator {
         double tt = variables.travelTime_min / parameters.timeScale_min;
         return parameters.bike.betaTravelTime_u_min * Math.pow(tt, parameters.bike.travelTimeExponent);
     }
+    
+    protected double estimateSlopeUtility(BikeVariables variables) {
+        return parameters.bike.betaSlope_u * Math.max(0,variables.slope_pct);
+    }
 
     protected double estimateAgeUtility(SwissPersonVariables personVariables) {
         return parameters.bike.betaAge_u * Math.max(0.0, personVariables.age_a - 17) / parameters.ageScale_year;
@@ -143,6 +147,7 @@ public class SwissBikeDetailedUtilityEstimator extends BikeUtilityEstimator {
         double utility = 0.0;
         utility += estimateConstantUtility();
         utility += estimateTravelTimeUtility(bikeVariables);
+        utility += estimateSlopeUtility(bikeVariables);
         // person attributes
         utility += estimateAgeUtility(personVariables);
         utility += estimateSexUtility(personVariables);
@@ -218,8 +223,10 @@ public class SwissBikeDetailedUtilityEstimator extends BikeUtilityEstimator {
         Object cantonObj = person.getAttributes().getAttribute("cantonName");
         bikeAttributes.put("canton", cantonObj instanceof String ? (String) cantonObj : "");
 
-        // main level-of-service term used in utility
+        // main level-of-service terms used in utility
         bikeAttributes.put("travelTime_min", String.valueOf(bikevariable.travelTime_min));
+        bikeAttributes.put("slope_pct", String.valueOf(bikevariable.slope_pct));
+        bikeAttributes.put("slopeUtility", String.valueOf(estimateSlopeUtility(bikevariable)));
 
         variablesWriter.writeVariables("bike", personId, tripIndex, departureTime, utility, bikeAttributes);
     }

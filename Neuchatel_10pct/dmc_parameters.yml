@@ -1,0 +1,304 @@
+car.travelTimeExponent: 0.6535
+car.alpha_u: 3.346505850720553
+car.betaTravelTime_u_min: -1.7913
+car.betaDestinationWork_u: 0.353
+car.betaDestinationEducation_u: -0.0717
+car.betaDestinationShopping_u: 1.0131
+car.betaDestinationLeisure_u: 0.7389
+car.betaDestinationOther_u: 1.5306
+car.betaUrbanDestination_u: 0.0
+car.betaUrbancoreDestination_u: -0.1987
+car.betaSex_u: -0.6493
+car.betaAge_u: 0.1735
+car.betaRetired_u: -0.7373
+car.betaCarOwnershipRatio_u: -2.2013
+car.betaLowIncome_u: 0.1241
+car.betaHighIncome_u: -0.3945
+car.betaRegion1_u: 0.2365
+car.betaRegion2_u: -0.1445
+car.betaShortDistance_u: -0.0113
+car.betaLongDistance_u: 0.1184
+car.betaDensities_u: -0.0948
+car.betaDestinationZurich_u: -0.7267
+car.betaDestinationGeneva_u: -0.0183
+car.betaDestinationBasel_u: -0.744
+car.betaDestinationLausanne_u: 0.0
+car.betaDestinationLuzern_u: -0.1341
+car.betaDestinationBern_u: -0.5464
+car.betaOriginHome_u: 0.0
+car.betaDestinationHome_u: 0.0
+car.betaJunior_u: 0.0
+pt.accessEgressTimeExponent: 0.449
+pt.lineSwitchExponent: 1.0394
+pt.distanceExponent: 0.9055
+pt.betaAccessEgressTime_u_min: -0.8671
+pt.betaInVehicleTime_u_min: -0.231
+pt.betaLineSwitch_u: -0.438
+pt.betaWaitingTime_u_min: -0.02
+pt.betaDistance_u_km: -0.5
+pt.betaJunior_u: -0.3266
+pt.betaLowIncome_u: 0.1467
+pt.betaHighIncome_u: -0.2737
+pt.betaGoodService_u: 0.4275
+pt.betaMediumService_u: 0.2224
+pt.betaDestinationGoodService_u: -0.0032
+pt.betaDestinationMediumService_u: -0.0029
+pt.betaDensities_u: 0.0549
+pt.alpha_u: 0.0
+pt.inVehicleTimeExponent: 1.0
+pt.waitingTimeExponent: 1.0
+pt.betaAge_u: 0.0
+pt.betaSex_u: 0.0
+pt.betaRegion1_u: 0.0
+pt.betaRegion2_u: 0.0
+pt.betaOriginHome_u: 0.0
+pt.betaDestinationWork_u: 0.0
+pt.betaUrbanDestination_u: 0.0
+pt.betaUrbancoreDestination_u: 0.0
+pt.betaDestinationHome_u: 0.0
+pt.betaDestinationEducation_u: 0.0
+pt.betaDestinationShopping_u: 0.0
+pt.betaDestinationLeisure_u: 0.0
+pt.betaDestinationOther_u: 0.0
+pt.betaShortDistance_u: 0.0
+pt.betaRetired_u: 0.0
+pt.betaLongDistance_u: 0.0
+bike.travelTimeExponent: 0.4965
+bike.alpha_u: 3.435326763816395
+bike.betaTravelTime_u_min: -3.327
+bike.betaSlope_u: -0.0252
+bike.betaAge_u: 0.2192
+bike.betaSex_u: -0.4513
+bike.betaRetired_u: -1.0841
+bike.betaLowIncome_u: -0.1005
+bike.betaHighIncome_u: -0.3262
+bike.betaDestinationEducation_u: -0.1343
+bike.betaDestinationShopping_u: -0.1276
+bike.betaDestinationLeisure_u: 0.3352
+bike.betaDestinationOther_u: -0.1282
+bike.betaOriginHome_u: 0.3369
+bike.betaUrbanDestination_u: -0.204
+bike.betaUrbancoreDestination_u: -0.1814
+bike.betaRegion1_u: -0.7876
+bike.betaRegion2_u: -0.2267
+bike.betaShortDistance_u: 0.253
+bike.betaDensities_u: -0.0483
+bike.betaDestinationWork_u: 0.0
+bike.betaDestinationHome_u: 0.0
+bike.betaJunior_u: 0.0
+bike.betaLongDistance_u: 0.0
+walk.travelTimeExponent: 0.2339
+walk.alpha_u: 10.733575091477942
+walk.betaTravelTime_u_min: -9.5067
+walk.betaAge_u: 0.1051
+walk.betaSex_u: -0.2
+walk.betaRetired_u: -0.3461
+walk.betaJunior_u: -0.2661
+walk.betaDestinationEducation_u: 0.1065
+walk.betaDestinationLeisure_u: 0.6141
+walk.betaDestinationOther_u: 0.2371
+walk.betaOriginHome_u: 0.3465
+walk.betaUrbanDestination_u: -0.1329
+walk.betaUrbancoreDestination_u: -0.2597
+walk.betaRegion1_u: 0.291
+walk.betaRegion2_u: -0.1641
+walk.betaShortDistance_u: 0.5206
+walk.betaLowIncome_u: 0.0
+walk.betaHighIncome_u: 0.0
+walk.betaDestinationWork_u: 0.0
+walk.betaDestinationHome_u: 0.0
+walk.betaDestinationShopping_u: 0.022
+walk.betaLongDistance_u: 0.0
+walk.betaDensities_u: 0.0
+cp.travelTimeExponent: 0.5437
+cp.alpha_u: -0.09249973734924154
+cp.betaTravelTime_u_min: -1.8789
+cp.betaDistance_u_km: -0.0468
+cp.betaDrivingLicense_u: -0.3416
+cp.betaAge_u: 0.1046
+cp.betaSex_u: 0.2587
+cp.betaRetired_u: 0.0139
+cp.betaJunior_u: 0.3102
+cp.betaLowIncome_u: 0.0414
+cp.betaHighIncome_u: -0.392
+cp.betaDestinationWork_u: -0.2169
+cp.betaDestinationEducation_u: -0.9429
+cp.betaDestinationShopping_u: 0.5942
+cp.betaDestinationLeisure_u: 0.8991
+cp.betaDestinationOther_u: 0.7839
+cp.betaUrbanDestination_u: 0.1386
+cp.betaUrbancoreDestination_u: -0.2197
+cp.betaRegion1_u: 0.2254
+cp.betaRegion2_u: -0.2722
+cp.betaShortDistance_u: -0.0288
+cp.betaLongDistance_u: 0.134
+cp.betaVeryLongDistance_u: -0.6795
+cp.betaCarOwnershipRatio_u: -0.4083
+cp.betaHasCar_u: 0.6566
+cp.betaDensities_u: -0.0829
+cp.betaOriginHome_u: 0.0
+cp.betaDestinationHome_u: 0.0
+parking.urbancoreParkingSearchDuration_min: 4.0
+parking.urbanParkingSearchDuration_min: 3.0
+parking.suburbanParkingSearchDuration_min: 2.0
+lambdaCostEuclideanDistance: -0.1038
+lambdaCostIncome: -0.0945
+betaCost_u_MU: -0.0951
+betaDestinationEmployeeDensity_u: 13.0512
+betaDestinationPopulationDensity_u: 4.3516
+referenceIncome: 6000.0
+referenceEuclideanDistance_km: 15.0
+timeScale_min: 10.0
+distanceScale_km: 10.0
+ageScale_year: 10.0
+populationDensityScale: 1000
+populationDensityExponent: 0.7
+employeesDensityScale: 200
+employeesDensityExponent: 0.5
+companiesDensityScale: 50
+companiesDensityExponent: 0.5
+lowIncomeThreshold: 3000
+highIncomeThreshold: 8000
+shortDistance_km: 1.0
+longDistance_km: 13.0
+veryLongDistance_km: 30.0
+betaDestinationCompaniesDensity_u: 0.1
+swissCanton.car:
+  solothurn: -0.33765534700204025
+  zurich: -0.005768754384226193
+  fribourg: -0.6076335545563446
+  luzern: -0.2237475570152606
+  geneva: 0.7303319039600575
+  appenzell_innerrhoden: 0.5486053099256062
+  jura: 0.3968197101569576
+  fr: -0.8829251767215729
+  vaud: -0.4074554402614112
+  appenzell_ausserrhoden: -0.9278616244737881
+  zug: -0.11371138668536256
+  bern: -0.4250939240466112
+  basel_stadt: -0.3849539366009437
+  neuchatel: 0.10538285317883538
+  glarus: -0.6127747105354474
+  grisons: -0.25402777942995947
+  thurgau: 0.05071628409398785
+  aargau: -0.5932024441678837
+  basel_landschaft: -0.5571410667550218
+  schwyz: -0.7063758760663224
+  obwalden: -0.8379116527626447
+  st_gallen: -0.21408391463737797
+  uri: -0.6140978803592024
+  valais: -0.01960676911826784
+  schaffhausen: -0.555066099425779
+  ticino: 0.4639391022083264
+  nidwalden: -0.612346416768758
+swissCanton.pt:
+  solothurn: 0.0
+  zurich: 0.0
+  fribourg: 0.0
+  luzern: 0.0
+  geneva: 0.0
+  appenzell_innerrhoden: 0.0
+  jura: 0.0
+  fr: 0.0
+  vaud: 0.0
+  appenzell_ausserrhoden: 0.0
+  zug: 0.0
+  bern: 0.0
+  basel_stadt: 0.0
+  neuchatel: 0.0
+  glarus: 0.0
+  grisons: 0.0
+  thurgau: 0.0
+  aargau: 0.0
+  basel_landschaft: 0.0
+  schwyz: 0.0
+  obwalden: 0.0
+  st_gallen: 0.0
+  uri: 0.0
+  valais: 0.0
+  schaffhausen: 0.0
+  ticino: 0.0
+  nidwalden: 0.0
+swissCanton.bike:
+  solothurn: -0.3959718996293366
+  zurich: -0.039340567730923676
+  fribourg: -0.3583694008226142
+  luzern: -0.1760102755893373
+  geneva: 0.11519204408446906
+  appenzell_innerrhoden: 0.22572728624299462
+  jura: -0.3370071541251281
+  fr: -1.5777912886219143
+  vaud: 0.10285907886212466
+  appenzell_ausserrhoden: -0.7558169869348098
+  zug: 0.17392888135612466
+  bern: -0.2878386739589516
+  basel_stadt: -0.03545745974300647
+  neuchatel: 0.12388016606859045
+  glarus: -0.19984968458154578
+  grisons: 0.7609150930545646
+  thurgau: -0.031808513820507395
+  aargau: -0.21035763236807842
+  basel_landschaft: -0.5495171351592482
+  schwyz: 0.05100984880148235
+  obwalden: -0.5704262735978003
+  st_gallen: -0.15330172113794663
+  uri: -0.10026411694585673
+  valais: 0.5889787898371147
+  schaffhausen: -0.6318389648399969
+  ticino: 0.838166457087729
+  nidwalden: -0.046542205334105025
+swissCanton.walk:
+  solothurn: -0.3055197062484891
+  zurich: -0.13293594636375555
+  fribourg: -0.5462820637294902
+  luzern: -0.2275870925764158
+  geneva: 0.5009013384450519
+  appenzell_innerrhoden: -0.2933904701514839
+  jura: -0.08662650466746173
+  fr: 0.001249960207589864
+  vaud: -0.1685091195383437
+  appenzell_ausserrhoden: -1.1583847013896669
+  zug: 0.391434206421902
+  bern: -0.3540039395081967
+  basel_stadt: -0.5615764258610464
+  neuchatel: -0.1427394284326652
+  glarus: -0.204043304704
+  grisons: 0.2579984175231692
+  thurgau: 0.11892861573853174
+  aargau: -0.1698541668933229
+  basel_landschaft: -0.710104615159
+  schwyz: -0.5712899511175452
+  obwalden: -0.31463068148904966
+  st_gallen: -0.08755264843870411
+  uri: 0.20855230470427358
+  valais: 0.3048081073871302
+  schaffhausen: -0.6753269478252282
+  ticino: 0.5423307278033681
+  nidwalden: -0.42931706594071095
+swissCanton.cp:
+  solothurn: -0.17870079626819635
+  zurich: -0.078768090398015
+  fribourg: -0.31145895640398136
+  luzern: -0.28366123591514564
+  geneva: -0.0109350250173108
+  appenzell_innerrhoden: 0.5242884793607829
+  jura: 0.4112051172235795
+  vaud: -0.26852803832344774
+  appenzell_ausserrhoden: -0.27225136774905123
+  zug: -0.31627609793212463
+  bern: -0.3352002548010967
+  basel_stadt: -0.7129080367398811
+  neuchatel: 0.0867974569304696
+  glarus: -0.25948015232338173
+  grisons: -0.5058949980324186
+  thurgau: 0.14761993540591312
+  aargau: -0.35491813153423624
+  basel_landschaft: -0.657723643227
+  schwyz: -0.7816844807847627
+  obwalden: -0.39999074238029236
+  st_gallen: -0.0278002548010967
+  uri: 0.08562398169893737
+  valais: 0.20801517415744825
+  schaffhausen: -0.765025603365956
+  ticino: 0.5867342397330464
+  nidwalden: -0.23633500760333162
