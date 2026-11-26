@@ -1,4 +1,4 @@
-car.alpha_u: 3.1842615498349502
+car.alpha_u: 2.973535480119059
 car.betaTravelTime_u_min: -1.7913
 car.travelTimeExponent: 0.6535
 car.betaAge_u: 0.1735
@@ -65,10 +65,10 @@ pt.betaMediumService_u: 0.2224
 pt.betaDestinationGoodService_u: -0.0032
 pt.betaDestinationMediumService_u: -0.0029
 pt.betaDensities_u: 0.0549
-bike.alpha_u: 3.311956157445273
+bike.alpha_u: 3.16503488799693
 bike.betaTravelTime_u_min: -3.327
-bike.betaSlope_u: -0.0252
 bike.travelTimeExponent: 0.4965
+bike.betaSlope_u: -0.0252
 bike.betaAge_u: 0.2192
 bike.betaSex_u: -0.4513
 bike.betaLowIncome_u: -0.1005
@@ -89,7 +89,7 @@ bike.betaRetired_u: -1.0841
 bike.betaJunior_u: 0.0
 bike.betaLongDistance_u: 0.0
 bike.betaDensities_u: -0.0483
-walk.alpha_u: 10.551345193891601
+walk.alpha_u: 10.843961004313378
 walk.betaTravelTime_u_min: -9.5067
 walk.travelTimeExponent: 0.2339
 walk.betaAge_u: 0.1051
@@ -112,7 +112,7 @@ walk.betaRetired_u: -0.3461
 walk.betaJunior_u: -0.2661
 walk.betaLongDistance_u: 0.0
 walk.betaDensities_u: 0.0
-cp.alpha_u: -0.2950861239485659
+cp.alpha_u: -0.40878143396419825
 cp.betaTravelTime_u_min: -1.8789
 cp.travelTimeExponent: 0.5437
 cp.betaAge_u: 0.1046

@@ -1,0 +1,6 @@
+mode,share,replanned_trips_count,changed_utility_count
+pt,0,1127,2528,3582
+car,0,4426,2528,3582
+car_passenger,0,1135,2528,3582
+walk,0,3184,2528,3582
+bike,0,0127,2528,3582

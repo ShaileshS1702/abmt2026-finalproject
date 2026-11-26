@@ -148,7 +148,7 @@
 		Depending on the chosen mobsim, you'll have to add additional config modules to configure the corresponding mobsim.
 		For 'qsim', add a module 'qsim' to the config. -->
 		<param name="mobsim" value="qsim"/>
-		<param name="outputDirectory" value="simulation_output"/>
+		<param name="outputDirectory" value="simulation_output_calibrated"/>
 		<!-- Possible values: failIfDirectoryExists,overwriteExistingFiles,deleteDirectoryIfExists -->
 		<param name="overwriteFiles" value="deleteDirectoryIfExists"/>
 		<!-- The type of routing (least cost path) algorithm used, may have the values: [Dijkstra, AStarLandmarks, SpeedyALT] -->
@@ -293,25 +293,25 @@
 		</module>
 	<module name="eqasim:alphaCalibration">
 		<!-- Whether to activate the alpha calibrator (default: false) -->
-		<param name="activate" value="false"/>
+		<param name="activate" value="true"/>
 		<!-- Beta parameter for the alpha calibrator (default: 0.5, used as: alpha_i = beta * alpha_i + (1 - beta) * alpha_i_1) -->
 		<param name="beta" value="0.2"/>
 		<!-- Target mode share for biking -->
-		<param name="bikeModeShare" value="0.0831"/>
+		<param name="bikeModeShare" value="0.02"/>
 		<!-- Comma-separated list of modes to be calibrated (default: car,pt,walk,bike,car_passenger),in the default case, pt is used as reference mode, while the other modes are calibrated to match the target mode shares -->
 		<param name="calibratedModes" value="bike, car, car_passenger, pt, walk"/>
 		<!-- Target mode share for car -->
-		<param name="carModeShare" value="0.4148"/>
+		<param name="carModeShare" value="0.4421"/>
 		<!-- Target mode share for car passengers -->
-		<param name="carPassengerModeShare" value="0.0922"/>
+		<param name="carPassengerModeShare" value="0.0989"/>
 		<!-- In case of using canton level calibration, this is the path to the csv file containing modes shares per canton -->
 		<param name="filePath" value="cantonal_target_mode_shares.csv"/>
 		<!-- Level of calibration: current implementation contains either 'global', 'canton', or 'cluster' -->
-		<param name="level" value="canton"/>
+		<param name="level" value="global"/>
 		<!-- Target mode share for public transport -->
-		<param name="ptModeShare" value="0.152"/>
+		<param name="ptModeShare" value="0.1124"/>
 		<!-- Target mode share for walking -->
-		<param name="walkModeShare" value="0.2579"/>
+		<param name="walkModeShare" value="0.3264"/>
 	</module>
 	<module name="eqasim:flow">
 		<!-- Whether to activate the module or not (default: true) -->

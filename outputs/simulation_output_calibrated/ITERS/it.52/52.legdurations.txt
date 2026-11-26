@@ -1,0 +1,188 @@
+pattern	0+	5+	10+	15+	20+	25+	30+	35+	40+	45+	50+	55+	60+
+bike interaction---bike interaction	351	527	165	45	28	16	6	2	2	3	1	0	0
+bike interaction---education	136	0	0	0	0	0	0	0	0	0	0	0	0
+bike interaction---home	489	3	1	0	0	0	0	0	0	0	0	0	0
+bike interaction---home_secondary	7	0	0	0	0	0	0	0	0	0	0	0	0
+bike interaction---leisure	197	0	0	0	0	0	0	0	0	0	0	0	0
+bike interaction---other	41	0	0	0	0	0	0	0	0	0	0	0	0
+bike interaction---outside	56	0	0	0	0	0	0	0	0	0	0	0	0
+bike interaction---shop	105	0	0	0	0	0	0	0	0	0	0	0	0
+bike interaction---work	97	0	0	0	0	0	0	0	0	0	0	0	0
+bike interaction---work_secondary	14	0	0	0	0	0	0	0	0	0	0	0	0
+border---border	4	0	0	0	0	0	0	0	0	0	0	0	0
+border---car interaction	516	0	0	445	0	0	0	0	0	0	0	0	0
+border---car_passenger interaction	85	0	0	56	0	0	0	0	0	0	0	0	0
+border---other	6	0	0	0	0	0	0	0	0	0	0	0	0
+border---outside	1269	0	0	0	0	0	0	0	0	0	0	0	0
+border---pt interaction	2	0	0	0	0	0	0	0	0	0	0	0	0
+car interaction---border	528	0	0	470	0	0	0	0	0	0	0	0	0
+car interaction---car interaction	11406	10076	6185	4117	2085	1618	1073	993	699	651	313	107	338
+car interaction---education	377	0	0	0	0	0	0	0	0	0	0	0	0
+car interaction---education_secondary	22	0	0	0	0	0	0	0	0	0	0	0	0
+car interaction---home	9828	82	9	2	0	0	0	0	0	0	0	0	0
+car interaction---home_secondary	87	3	2	0	0	0	0	0	0	0	0	0	0
+car interaction---leisure	3915	23	8	0	0	0	0	0	0	0	0	0	0
+car interaction---other	2914	78	22	2	0	3	0	0	0	0	0	0	0
+car interaction---outside	11555	0	0	0	0	0	0	0	0	0	0	0	0
+car interaction---shop	2700	25	0	0	0	1	0	0	0	0	0	0	0
+car interaction---work	5822	44	21	0	3	1	0	0	0	0	0	0	0
+car interaction---work_secondary	1067	32	14	1	0	0	0	0	0	0	0	0	0
+car_passenger interaction---border	85	0	0	56	0	0	0	0	0	0	0	0	0
+car_passenger interaction---car_passenger interaction	3114	2467	1516	884	606	491	363	250	183	219	77	12	5
+car_passenger interaction---education	327	0	0	0	0	0	0	0	0	0	0	0	0
+car_passenger interaction---education_secondary	12	0	0	0	0	0	0	0	0	0	0	0	0
+car_passenger interaction---home	2624	25	3	1	0	0	0	0	0	0	0	0	0
+car_passenger interaction---home_secondary	48	0	0	0	0	0	0	0	0	0	0	0	0
+car_passenger interaction---leisure	1567	3	3	0	0	0	0	0	0	0	0	0	0
+car_passenger interaction---other	617	3	3	0	0	0	0	0	0	0	0	0	0
+car_passenger interaction---outside	3557	0	0	0	0	0	0	0	0	0	0	0	0
+car_passenger interaction---shop	677	4	0	0	0	0	0	0	0	0	0	0	0
+car_passenger interaction---work	494	2	0	0	0	0	0	0	0	0	0	0	0
+car_passenger interaction---work_secondary	74	1	1	0	0	0	0	0	0	0	0	0	0
+education---bike interaction	137	0	0	0	0	0	0	0	0	0	0	0	0
+education---car interaction	378	0	0	0	0	0	0	0	0	0	0	0	0
+education---car_passenger interaction	773	0	0	0	0	0	0	0	0	0	0	0	0
+education---education_secondary	9	10	3	3	0	0	0	0	0	0	0	0	0
+education---home	371	375	151	53	19	13	10	7	5	0	2	2	7
+education---home_secondary	8	8	2	0	0	0	0	0	0	0	0	0	0
+education---leisure	116	106	38	6	5	3	1	2	0	0	0	0	1
+education---other	7	2	1	0	0	0	1	0	0	0	0	0	0
+education---outside	0	0	0	1	0	0	0	0	0	0	0	0	8
+education---pt interaction	559	155	1	0	0	0	0	0	0	0	0	0	0
+education---shop	42	44	18	2	1	1	1	0	0	0	1	0	0
+education---work	1	0	2	0	0	0	0	0	0	0	0	0	0
+education_secondary---car interaction	22	0	0	0	0	0	0	0	0	0	0	0	0
+education_secondary---car_passenger interaction	15	0	0	0	0	0	0	0	0	0	0	0	0
+education_secondary---education	11	12	5	1	0	0	0	1	0	0	0	0	0
+education_secondary---education_secondary	5	8	0	0	0	0	0	0	0	0	0	0	0
+education_secondary---home	1	6	2	0	1	0	0	0	0	0	0	0	0
+education_secondary---other	5	1	1	0	0	0	1	0	0	0	0	0	0
+education_secondary---outside	0	1	0	0	0	0	0	0	0	0	0	0	1
+education_secondary---pt interaction	17	3	0	0	0	0	0	0	0	0	0	0	0
+education_secondary---shop	5	0	0	0	0	0	0	0	0	0	0	0	0
+freight_loading---outside	8	0	0	0	0	0	0	0	1	0	0	0	1
+freight_loading---truck interaction	2436	9	8	1	0	0	0	0	0	0	0	0	0
+home---bike interaction	484	2	1	0	0	0	0	0	0	0	0	0	0
+home---car interaction	9667	81	11	2	0	0	0	0	0	0	0	0	0
+home---car_passenger interaction	2457	25	3	1	0	0	0	0	0	0	0	0	0
+home---education	405	459	197	90	22	16	12	14	4	3	4	4	12
+home---education_secondary	4	7	7	1	0	0	0	0	0	0	0	0	0
+home---home	2231	0	0	0	0	0	0	0	0	0	0	0	0
+home---home_secondary	6	2	1	0	1	1	0	0	0	0	0	0	0
+home---leisure	650	743	344	128	35	39	16	4	16	3	2	2	8
+home---other	506	371	143	49	25	13	4	1	4	4	1	0	2
+home---outside	41	18	5	6	4	2	1	3	0	2	1	0	14
+home---pt interaction	2030	588	29	11	7	2	2	0	1	0	2	0	0
+home---shop	423	455	206	86	23	18	8	5	3	1	0	2	2
+home---work	343	124	92	43	31	16	11	3	5	2	2	1	8
+home---work_secondary	32	15	9	3	1	1	0	0	0	0	1	1	0
+home_secondary---bike interaction	6	0	0	0	0	0	0	0	0	0	0	0	0
+home_secondary---car interaction	67	2	1	0	0	0	0	0	0	0	0	0	0
+home_secondary---car_passenger interaction	57	1	0	0	0	0	0	0	0	0	0	0	0
+home_secondary---education	17	11	5	1	0	1	0	0	0	0	0	0	0
+home_secondary---home	5	8	5	3	1	1	0	0	0	0	0	0	3
+home_secondary---home_secondary	5	0	5	1	1	1	2	1	0	0	0	1	1
+home_secondary---leisure	6	11	0	5	3	0	0	0	0	0	0	0	1
+home_secondary---other	5	2	1	0	0	0	0	0	0	0	0	0	0
+home_secondary---outside	2	0	0	0	0	0	0	0	1	0	0	0	0
+home_secondary---pt interaction	32	15	0	0	0	0	0	0	0	1	0	0	0
+home_secondary---shop	2	3	1	1	0	2	0	0	0	1	0	0	0
+home_secondary---work	2	3	0	1	0	1	0	0	0	0	0	0	0
+leisure---bike interaction	188	0	0	0	0	0	0	0	0	0	0	0	0
+leisure---car interaction	3893	24	8	0	0	0	0	0	0	0	0	0	0
+leisure---car_passenger interaction	1369	3	1	0	0	0	0	0	0	0	0	0	0
+leisure---education	102	79	20	1	1	0	3	0	1	0	0	0	0
+leisure---education_secondary	3	2	1	0	0	0	0	0	0	0	0	0	0
+leisure---home	678	760	335	112	49	26	22	11	8	4	2	3	8
+leisure---home_secondary	13	15	2	2	1	0	0	0	1	0	0	0	0
+leisure---leisure	253	151	86	43	23	9	5	3	1	2	1	0	0
+leisure---other	56	50	16	6	2	0	0	0	0	0	0	0	1
+leisure---outside	13	7	12	0	0	0	0	1	0	0	0	0	5
+leisure---pt interaction	964	255	8	2	0	1	0	1	0	0	0	0	0
+leisure---shop	118	87	39	14	9	3	0	1	1	1	0	1	0
+leisure---work	220	157	54	11	6	2	1	3	0	1	0	1	0
+leisure---work_secondary	9	7	4	5	2	1	0	0	0	0	0	0	0
+other---bike interaction	42	0	0	0	0	0	0	0	0	0	0	0	0
+other---border	6	0	0	0	0	0	0	0	0	0	0	0	0
+other---car interaction	2980	88	22	2	0	4	0	0	0	0	0	0	0
+other---car_passenger interaction	512	2	3	0	0	0	0	0	0	0	0	0	0
+other---education	6	17	2	3	0	0	0	0	0	0	0	0	0
+other---home	422	309	136	57	21	6	4	2	3	1	3	0	1
+other---home_secondary	5	4	1	0	0	0	0	0	0	0	0	0	0
+other---leisure	76	77	43	13	2	1	2	1	0	1	0	0	0
+other---other	11	14	5	4	1	1	2	0	0	0	0	0	2
+other---outside	6	2	2	0	2	0	0	0	0	0	0	0	0
+other---pt interaction	350	99	16	4	2	1	1	1	0	0	0	0	0
+other---shop	145	111	43	12	4	2	1	1	0	0	0	1	0
+other---work	73	25	15	3	4	2	1	0	0	0	0	1	2
+other---work_secondary	6	4	2	1	0	0	0	1	0	0	0	0	0
+outside---bike interaction	58	0	0	0	0	0	0	0	0	0	0	0	0
+outside---border	1242	0	0	0	0	0	0	0	0	0	0	0	0
+outside---car interaction	11676	0	0	0	0	0	0	0	0	0	0	0	0
+outside---car_passenger interaction	3443	0	0	0	0	0	0	0	0	0	0	0	0
+outside---education	1	0	1	2	3	0	0	0	1	0	0	0	0
+outside---freight_unloading	2	0	0	0	0	0	0	0	0	0	0	0	0
+outside---home	39	13	4	5	2	0	2	2	0	0	1	0	3
+outside---home_secondary	0	0	0	0	0	0	0	0	0	1	0	0	0
+outside---leisure	18	8	11	2	0	0	0	0	0	0	0	1	1
+outside---other	9	2	1	0	0	0	0	0	0	0	0	0	0
+outside---outside	9808	6	0	0	4	0	1	0	0	0	0	1	24
+outside---pt interaction	1199	58	0	0	0	0	0	0	1	0	0	0	0
+outside---shop	6	3	0	1	0	0	0	0	0	0	0	0	1
+outside---truck interaction	791	0	0	0	0	0	0	0	0	0	0	0	0
+outside---work	11	4	2	1	0	1	0	0	0	0	0	0	1
+outside---work_secondary	0	3	2	0	0	0	0	0	0	1	0	0	0
+pt interaction---border	2	0	0	0	0	0	0	0	0	0	0	0	0
+pt interaction---education	776	180	13	1	0	0	0	0	0	0	0	0	0
+pt interaction---education_secondary	16	12	0	0	0	0	0	0	0	0	0	0	0
+pt interaction---home	2072	628	59	13	3	2	1	1	1	0	0	0	0
+pt interaction---home_secondary	23	6	3	1	0	0	1	0	0	0	0	0	0
+pt interaction---leisure	725	186	7	2	2	1	1	0	0	0	0	0	0
+pt interaction---other	253	69	7	4	1	0	0	1	0	0	0	0	0
+pt interaction---outside	1010	139	2	0	0	0	0	1	1	0	0	0	0
+pt interaction---pt interaction	5822	2788	2204	1554	1079	716	578	337	302	268	223	244	750
+pt interaction---shop	564	69	2	1	0	0	0	1	0	0	0	0	0
+pt interaction---work	889	228	16	0	1	1	0	0	0	0	0	0	0
+pt interaction---work_secondary	97	33	6	2	0	1	0	0	0	0	0	0	0
+shop---bike interaction	106	0	0	0	0	0	0	0	0	0	0	0	0
+shop---car interaction	2707	25	0	0	0	3	0	0	0	0	0	0	0
+shop---car_passenger interaction	561	3	0	0	0	0	0	0	0	0	0	0	0
+shop---education	35	33	18	2	0	1	0	0	0	0	0	0	0
+shop---home	485	595	278	103	31	16	6	7	4	1	2	1	1
+shop---home_secondary	20	8	2	0	1	1	2	2	0	0	0	0	0
+shop---leisure	157	116	56	12	4	4	0	1	0	1	1	0	0
+shop---other	56	48	28	7	3	1	0	0	0	0	0	0	0
+shop---outside	7	2	0	3	1	0	0	0	0	0	0	0	3
+shop---pt interaction	535	89	1	0	0	0	0	0	0	0	0	0	0
+shop---shop	9	13	3	2	0	0	0	1	0	0	0	0	0
+shop---work	119	65	18	4	6	1	1	1	0	0	0	0	2
+shop---work_secondary	1	6	0	0	0	0	0	0	0	0	0	0	0
+truck interaction---freight_unloading	2449	17	4	2	0	1	0	0	0	0	0	0	0
+truck interaction---outside	772	0	0	0	0	0	0	0	0	0	0	0	0
+truck interaction---truck interaction	547	922	665	400	254	160	149	68	35	19	11	12	3
+work---bike interaction	107	1	0	0	0	0	0	0	0	0	0	0	0
+work---car interaction	5928	44	20	0	3	1	0	0	0	0	0	0	0
+work---car_passenger interaction	727	2	0	0	0	0	0	0	0	0	0	0	0
+work---education	2	1	3	0	0	0	0	0	0	0	0	0	0
+work---home	314	108	71	30	24	7	3	1	1	2	1	1	6
+work---home_secondary	3	4	0	2	0	0	0	0	0	0	0	0	0
+work---leisure	225	170	63	12	8	4	1	2	0	1	0	1	1
+work---other	73	40	16	3	2	1	0	1	1	0	0	0	0
+work---outside	9	4	3	0	0	0	0	0	0	0	1	0	12
+work---pt interaction	822	176	9	0	0	1	0	0	0	0	0	0	0
+work---shop	153	88	31	6	3	1	1	0	0	0	0	0	2
+work---work_secondary	33	29	6	8	3	1	1	1	0	1	0	0	0
+work_secondary---bike interaction	14	0	0	0	0	0	0	0	0	0	0	0	0
+work_secondary---car interaction	1058	32	14	1	0	0	0	0	0	0	0	0	0
+work_secondary---car_passenger interaction	86	1	2	0	0	0	0	0	0	0	0	0	0
+work_secondary---education	2	0	1	0	0	0	0	0	0	0	0	0	0
+work_secondary---home	39	13	13	5	1	1	3	0	0	0	0	0	0
+work_secondary---leisure	9	9	6	1	1	0	0	0	0	0	0	0	0
+work_secondary---other	5	4	3	1	0	0	0	0	0	0	0	0	0
+work_secondary---outside	2	1	2	0	3	0	0	0	0	1	0	0	0
+work_secondary---pt interaction	68	29	4	3	0	2	0	0	0	0	0	0	0
+work_secondary---shop	8	8	3	2	0	1	0	0	0	0	0	0	0
+work_secondary---work	26	26	4	7	1	0	1	0	1	1	0	1	2
+work_secondary---work_secondary	1	6	4	2	1	0	0	0	0	0	0	0	0
+
+average leg duration: 338.023498431834 seconds = 00:05:38

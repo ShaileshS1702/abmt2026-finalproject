@@ -1,0 +1,6 @@
+mode,alpha
+pt,0,0000
+car,2,9255
+car_passenger,-0,4249
+walk,10,8003
+bike,3,1483
