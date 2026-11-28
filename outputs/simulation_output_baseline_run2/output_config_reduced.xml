@@ -1,0 +1,1224 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE config SYSTEM "http://www.matsim.org/files/dtd/config_v2.dtd">
+<config>
+	<module name="DiscreteModeChoice" >
+		<param name="accumulateEstimationDelays" value="true" />
+		<!-- Trips tested with the modes listed here will be cached for each combination of trip and agent during one replanning pass. -->
+		<param name="cachedModes" value="car_passenger_loop, pt, car, pt_loop, truck, remote_walk, car_loop, car_passenger, walk_loop, bike_loop, walk, bike" />
+		<!-- Defines whether to run a runtime check that verifies that everything is set up correctl for a 'mode-choice-in-the-loop' setup. -->
+		<param name="enforceSinglePlan" value="true" />
+		<!-- Defines what happens if there is no feasible choice alternative for an agent: IGNORE_AGENT, INITIAL_CHOICE, EXCEPTION -->
+		<param name="fallbackBehaviour" value="EXCEPTION" />
+		<!-- Defines how home activities are identified. Built-in choices: FirstActivity, ActivityBased -->
+		<param name="homeFinder" value="EqasimHomeFinder" />
+		<!-- Defines which ModeAvailability component to use. Built-in choices: Default, Car -->
+		<param name="modeAvailability" value="SwissDetailedModeAvailability" />
+		<!-- Main model type: Trip, Tour, EfficientTour -->
+		<param name="modelType" value="Tour" />
+		<!-- Defines whether the DiscreteModeChoice strategy should be followed by a rerouting of all trips. If the estimator returns alternatives with routes attached this is not necessary. -->
+		<param name="performReroute" value="false" />
+		<!-- Defines which Selector component to use. Built-in choices: Maximum, MultinomialLogit, Random -->
+		<param name="selector" value="MultinomialLogit" />
+		<!-- Defines a number of TourConstraint components that should be activated. Built-in choices: FromTripBased, VehicleContinuity, SubtourMode -->
+		<param name="tourConstraints" value="FromTripBased, EqasimVehicleTourConstraint" />
+		<!-- Defines which TourEstimator component to use. Built-in choices: MATSimDayScoring, Cumulative, Uniform -->
+		<param name="tourEstimator" value="Cumulative" />
+		<!-- Defines a number of TourFilter components that should be activated. Built-in choices: TourLength -->
+		<param name="tourFilters" value="TourLengthFilter, OutsideFilter" />
+		<!-- Defines which TourFinder component to use. Built-in choices: PlanBased, ActivityBased, HomeBased -->
+		<param name="tourFinder" value="ActivityBased" />
+		<!-- Defines a number of TripConstraint components that should be activated. Built-in choices: VehicleContinuity, ShapeFile, LinkAttribute, TransitWalk -->
+		<param name="tripConstraints" value="LoopModesConstraint, OutsideConstraint, BorderConstraint, TransitWalk, RemoteWalkConstraint" />
+		<!-- Defines which TripEstimator component to use. Built-in choices: MATSimTripScoring, Uniform -->
+		<param name="tripEstimator" value="EqasimUtilityEstimator" />
+		<!-- Defines a number of TripFilter components that should be activated. Built-in choices:  -->
+		<param name="tripFilters" value="" />
+		<param name="writeUtilitiesInterval" value="1" />
+		<parameterset type="homeFinder:ActivityBased" >
+			<!-- Comma-separated activity types which should be considered as home. -->
+			<param name="activityTypes" value="home" />
+		</parameterset>
+		<parameterset type="modeAvailability:Car" >
+			<!-- Defines which modes are avialable to the agents. -->
+			<param name="availableModes" value="pt, car, car_passenger, walk, bike" />
+		</parameterset>
+		<parameterset type="modeAvailability:Default" >
+			<!-- Defines which modes are avialable to the agents. -->
+			<param name="availableModes" value="pt, car, car_passenger, walk, bike" />
+		</parameterset>
+		<parameterset type="selector:MultinomialLogit" >
+			<!-- Defines whether candidates with a utility lower than the minimum utility should be filtered out. -->
+			<param name="considerMinimumUtility" value="false" />
+			<!-- Candidates with a utility above that threshold will be cut off to this value. -->
+			<param name="maximumUtility" value="700.0" />
+			<!-- Candidates with a utility lower than that threshold will not be considered by default. -->
+			<param name="minimumUtility" value="-700.0" />
+			<!-- Should random numbers used for selection be generated randomly or should they be fixed per person and tour. Default [random], otehr options [fixed] -->
+			<param name="randomNumbers" value="fixed" />
+			<!-- If True, the selector writes the utilities of the tour candidates to a csv file called detailed_utilities.csv. -->
+			<param name="writeDetailedUtilities" value="false" />
+		</parameterset>
+		<parameterset type="tourConstraint:SubtourMode" >
+			<!-- Modes for which the sub-tour behaviour should be replicated. If all available modes are put here, this equals to SubTourModeChoice with singleLegProbability == 0.0; if only the constrained modes are put here, it equals singleLegProbability > 0.0 -->
+			<param name="constrainedModes" value="" />
+		</parameterset>
+		<parameterset type="tourConstraint:VehicleContinuity" >
+			<!-- Defines which modes must fulfill continuity constraints (can only be used where they have been brough to before) -->
+			<param name="restrictedModes" value="car, bike" />
+		</parameterset>
+		<parameterset type="tourFilter:TourLength" >
+			<!-- Defines the maximum allowed length of a tour. -->
+			<param name="maximumLength" value="8" />
+		</parameterset>
+		<parameterset type="tourFinder:ActivityBased" >
+			<!-- Comma-separated activity types which should be considered as start and end of a tour. If a plan does not start or end with such an activity additional tours are added. -->
+			<param name="activityTypes" value="outside, home" />
+		</parameterset>
+		<parameterset type="tripConstraint:LinkAttribute" >
+			<!-- Link attribute that will be considered for feasibility of the trip. -->
+			<param name="attributeName" value="null" />
+			<!-- Value that the link attributes should equal. -->
+			<param name="attributeValue" value="null" />
+			<!-- Modes for which the constraint will be considered. -->
+			<param name="constrainedModes" value="" />
+			<!-- Defines the criterion on when a trip with the constrained mode will be allowed: ORIGIN, DESTINATION, BOTH, ANY, NONE -->
+			<param name="requirement" value="BOTH" />
+		</parameterset>
+		<parameterset type="tripConstraint:ShapeFile" >
+			<!-- Modes for which the shapes will be considered. -->
+			<param name="constrainedModes" value="" />
+			<!-- Path to a shape file, which should have the same projection as the network. -->
+			<param name="path" value="null" />
+			<!-- Defines the criterion on when a trip with the constrained mode will be allowed: ORIGIN, DESTINATION, BOTH, ANY, NONE -->
+			<param name="requirement" value="BOTH" />
+		</parameterset>
+		<parameterset type="tripConstraint:VehicleContinuity" >
+			<!-- Defines if the advanced constriant is used (vehicles must be brought back home). -->
+			<param name="isAdvanced" value="true" />
+			<!-- Defines which modes must fulfill continuity constraints (can only be used where they have been brough to before) -->
+			<param name="restrictedModes" value="car, bike" />
+		</parameterset>
+		<parameterset type="tripEstimator:MATSimTripScoring" >
+			<!-- Modes which are considered as public transit, i.e. they involve waiting for a vehicle. -->
+			<param name="ptLegModes" value="pt" />
+		</parameterset>
+	</module>
+	<module name="SBBTransit" >
+		<!-- (iterationNumber % createLinkEventsInterval) == 0 defines in which iterations linkEnter- and linkLeave-events are created,
+				"useful for visualization or analysis purposes. Defaults to 0. `0' disables the creation of events completely. -->
+		<param name="createLinkEventsInterval" value="10" />
+		<!-- Leg modes used by the created transit drivers that should be simulated strictly according to the schedule. -->
+		<param name="deterministicServiceModes" value="funicular,other,subway,rail,ferry,cable-car,tram,gondola" />
+	</module>
+	<module name="controller" >
+		<!-- Default=1000. Last Iteration of a simulation. -->
+		<param name="lastIteration" value="60" />
+		<param name="outputDirectory" value="outputs/simulation_output_baseline_run2" />
+		<!-- Possible values: failIfDirectoryExists,overwriteExistingFiles,deleteDirectoryIfExists -->
+		<param name="overwriteFiles" value="deleteDirectoryIfExists" />
+		<!-- iterationNumber % writeEventsInterval == 0 defines in which iterations events are written to a file. `0' disables events writing completely. -->
+		<param name="writeEventsInterval" value="70" />
+		<!-- iterationNumber % writePlansInterval == 0 defines (hopefully) in which iterations plans are written to a file. `0' disables plans writing completely.  Some plans in early iterations are always written -->
+		<param name="writePlansInterval" value="70" />
+		<!-- iterationNumber % writeEventsInterval == 0 defines in which iterations trips CSV are written to a file. `0' disables trips writing completely. -->
+		<param name="writeTripsInterval" value="70" />
+	</module>
+	<module name="eqasim" >
+		<!-- Possible values: kilometer,meter,mile,foot -->
+		<param name="analysisDistanceUnit" value="meter" />
+		<param name="analysisInterval" value="100" />
+		<param name="costParametersPath" value="cost_parameters.yml" />
+		<param name="crossingPenalty" value="3.0" />
+		<!-- Possible values: kilometer,meter,mile,foot -->
+		<param name="distanceUnit" value="meter" />
+		<param name="modeParametersPath" value="calibrated_dmc_parameters.yml" />
+		<!-- Distance weight in the route choice. This is divided by 10.0 and multiplied by the link length in the disutility. -->
+		<param name="routingDistanceUtility" value="0.42" />
+		<!-- The sample size of the population you are simulating. This is normally set by the synthesis pipeline. -->
+		<param name="sampleSize" value="0.1" />
+		<!-- This is the standard deviation of a centered normal distribution from which we sample noise, we then multiply this noise by the link disutility during the routing -->
+		<param name="sigmaRoutingRandomness" value="0.0" />
+		<param name="travelTimeRecordingInterval" value="0" />
+		<param name="usePseudoRandomErrors" value="false" />
+		<param name="useScheduleBasedTransport" value="false" />
+		<parameterset type="cost_model" >
+			<param name="mode" value="car" />
+			<param name="model" value="SwissWeissCarCostModel" />
+		</parameterset>
+		<parameterset type="cost_model" >
+			<param name="mode" value="pt" />
+			<param name="model" value="SwissPtCostModel" />
+		</parameterset>
+		<parameterset type="cost_model" >
+			<param name="mode" value="walk_loop" />
+			<param name="model" value="ZeroCostModel" />
+		</parameterset>
+		<parameterset type="cost_model" >
+			<param name="mode" value="pt_loop" />
+			<param name="model" value="ZeroCostModel" />
+		</parameterset>
+		<parameterset type="cost_model" >
+			<param name="mode" value="bike_loop" />
+			<param name="model" value="ZeroCostModel" />
+		</parameterset>
+		<parameterset type="cost_model" >
+			<param name="mode" value="car_loop" />
+			<param name="model" value="ZeroCostModel" />
+		</parameterset>
+		<parameterset type="cost_model" >
+			<param name="mode" value="car_passenger_loop" />
+			<param name="model" value="ZeroCostModel" />
+		</parameterset>
+		<parameterset type="cost_model" >
+			<param name="mode" value="remote_walk" />
+			<param name="model" value="ZeroCostModel" />
+		</parameterset>
+		<parameterset type="estimator" >
+			<param name="estimator" value="SwissDetailedCarEstimator" />
+			<param name="mode" value="car" />
+		</parameterset>
+		<parameterset type="estimator" >
+			<param name="estimator" value="SwissDetailedPtEstimator" />
+			<param name="mode" value="pt" />
+		</parameterset>
+		<parameterset type="estimator" >
+			<param name="estimator" value="SwissDetailedBikeEstimator" />
+			<param name="mode" value="bike" />
+		</parameterset>
+		<parameterset type="estimator" >
+			<param name="estimator" value="SwissDetailedWalkEstimator" />
+			<param name="mode" value="walk" />
+		</parameterset>
+		<parameterset type="estimator" >
+			<param name="estimator" value="ZeroUtilityEstimator" />
+			<param name="mode" value="outside" />
+		</parameterset>
+		<parameterset type="estimator" >
+			<param name="estimator" value="SwissDetailedCpEstimator" />
+			<param name="mode" value="car_passenger" />
+		</parameterset>
+		<parameterset type="estimator" >
+			<param name="estimator" value="ZeroUtilityEstimator" />
+			<param name="mode" value="truck" />
+		</parameterset>
+		<parameterset type="estimator" >
+			<param name="estimator" value="ZeroUtilityEstimator" />
+			<param name="mode" value="walk_loop" />
+		</parameterset>
+		<parameterset type="estimator" >
+			<param name="estimator" value="ZeroUtilityEstimator" />
+			<param name="mode" value="pt_loop" />
+		</parameterset>
+		<parameterset type="estimator" >
+			<param name="estimator" value="ZeroUtilityEstimator" />
+			<param name="mode" value="bike_loop" />
+		</parameterset>
+		<parameterset type="estimator" >
+			<param name="estimator" value="ZeroUtilityEstimator" />
+			<param name="mode" value="car_loop" />
+		</parameterset>
+		<parameterset type="estimator" >
+			<param name="estimator" value="ZeroUtilityEstimator" />
+			<param name="mode" value="car_passenger_loop" />
+		</parameterset>
+		<parameterset type="estimator" >
+			<param name="estimator" value="ZeroUtilityEstimator" />
+			<param name="mode" value="remote_walk" />
+		</parameterset>
+	</module>
+	<module name="eqasim:alphaCalibration" >
+		<!-- Whether to activate the alpha calibrator (default: false) -->
+		<param name="activate" value="false" />
+		<!-- Beta parameter for the alpha calibrator (default: 0.5, used as: alpha_i = beta * alpha_i + (1 - beta) * alpha_i_1) -->
+		<param name="beta" value="0.2" />
+		<!-- Target mode share for biking -->
+		<param name="bikeModeShare" value="0.02" />
+		<!-- Comma-separated list of modes to be calibrated (default: car,pt,walk,bike,car_passenger),in the default case, pt is used as reference mode, while the other modes are calibrated to match the target mode shares -->
+		<param name="calibratedModes" value="bike, car, car_passenger, pt, walk" />
+		<!-- Target mode share for car -->
+		<param name="carModeShare" value="0.4421" />
+		<!-- Target mode share for car passengers -->
+		<param name="carPassengerModeShare" value="0.0989" />
+		<!-- In case of using canton level calibration, this is the path to the csv file containing modes shares per canton -->
+		<param name="filePath" value="cantonal_target_mode_shares.csv" />
+		<!-- Level of calibration: current implementation contains either 'global', 'canton', or 'cluster' -->
+		<param name="level" value="global" />
+		<!-- Target mode share for public transport -->
+		<param name="ptModeShare" value="0.1124" />
+		<!-- Target mode share for walking -->
+		<param name="walkModeShare" value="0.3264" />
+	</module>
+	<module name="eqasim:calibration" >
+		<!-- Activate calibration modules (save utilities). -->
+		<param name="activate" value="false" />
+		<!-- The minimum beta of the momentum (increased through iterations). -->
+		<param name="betaMomentum" value="0.8" />
+		<!-- The optimization bounds for the parameters to be calibrated, in the format: parameter1:delta, parameter2:delta, ...
+The min bound is x-delta and the max bound is x+delta for each parameter. -->
+		<param name="bounds" value="car.alpha_u:3.0,walk.alpha_u:3.0,bike.alpha_u:3.0,car.betaTravelTime_u_min:0.5,walk.betaTravelTime_u_min:0.5,bike.betaTravelTime_u_min:0.5,pt.betaInVehicleTime_u_min:0.5" />
+		<!-- The distance bins to be used in the calibration, separated by commas. This is used to calculate the distance-based objectives. -->
+		<param name="distanceBins" value="" />
+		<!-- The path to the cache of the synthetic population, where mode shares can be obtained. -->
+		<param name="eqasimCachePath" value="cache" />
+		<!-- Maximum number of evaluation of the loss function in the optimizer within each iteration. -->
+		<param name="maxEval" value="4000" />
+		<!-- The loss function to minimise. Metrics: mse, mae, cosine, kl, js, hellinger, tv. -->
+		<param name="metric" value="mse" />
+		<!-- The momentum of the loss function in the optimizer within each iteration, choose between 'ema' and 'adam'. -->
+		<param name="momentum" value="ema" />
+		<!-- The objectives to be used in the calibration, separated by commas. Available objectives: global,distance,canton,age,income,sp_region,mode_distance,mode_income,mode_age,mode_canton,vot -->
+		<param name="objectives" value="global,distance,mode_distance" />
+		<!-- Choose one of the optimizers to be applied. optimizers : ga,pso,random,bayesian,tpe,cmaes,spsa,adam,
+                                 'Nelder-Mead','Powell', 'CG',  'BFGS', 'Newton-CG','L-BFGS-B',
+                                 'TNC', 'COBYLA','COBYQA','SLSQP','trust-constr','dogleg','trust-ncg',
+                                 'trust-exact','trust-krylov' -->
+		<param name="optimizer" value="cmaes" />
+		<!-- The path to the python file that runs optimization. -->
+		<param name="optimizerPath" value="optimizer" />
+		<!-- The number of agents used during the optimization. This improves the efficiency of the optimization. -->
+		<param name="populationSample" value="100000000" />
+		<!-- The path to the Python executable to run the calibration script. -->
+		<param name="pythonPath" value="python3" />
+		<param name="repoBranch" value="polars" />
+		<param name="repoCommit" value="b72fae6c3860169f5a837d4648dbf4b2dc7ac3a0" />
+		<param name="repoUrl" value="https://github.com/Dib-AEK/EqasimParametersCalibration.git" />
+		<!-- If True, the parameters of the discrete mode will be calibrated by running the optimizer at each MATSim iteration. -->
+		<param name="runCalibration" value="false" />
+		<param name="selector" value="MultinomialLogit" />
+		<!-- The iteration from which the simulation starts (better if it starts after mode shares start converging). -->
+		<param name="startIteration" value="2" />
+	</module>
+	<module name="eqasim:flow" >
+		<!-- Whether to activate the module or not (default: true) -->
+		<param name="activate" value="true" />
+		<!-- Beta parameter for the flow updater (default: 0.5) (1.0 means no flow update, 0.0 means full flow update) -->
+		<param name="beta" value="0.5" />
+		<!-- Size of the time bins in seconds (default: 3600.0, other values are not tested) -->
+		<param name="binSize" value="3600.0" />
+		<!-- Ending time of counting traffic (default: 24.0 * 3600.0) -->
+		<param name="endTime" value="86400.0" />
+		<!-- Starting time of counting the traffic, therefore of computing the flow (default: 0.0 * 3600.0).  -->
+		<param name="startTime" value="0.0" />
+		<!-- Write flow interval in iterations (default: 1) -->
+		<param name="writeFlowInterval" value="1000" />
+	</module>
+	<module name="eqasim:intersectionDelays" >
+		<!-- Whether to activate the module or not or not (default: false) -->
+		<param name="activate" value="true" />
+		<!-- Whether to activate traffic light delays or not (default: false) -->
+		<param name="activateTl" value="true" />
+		<!-- Whether to activate unsignalized intersection delays or not (default: false) -->
+		<param name="activateUnsignalized" value="true" />
+		<!-- Apply delays to buses at signalized intersections (default: true). False gives buses zero delay, including fallback delays, while the module is active. -->
+		<param name="applyTlToBuses" value="true" />
+		<!-- Apply delays to buses at unsignalized intersections (default: true). False gives buses zero delay while the module is active. -->
+		<param name="applyUnsignalizedToBuses" value="true" />
+		<!-- Size of the time bins in seconds (default: 3600.0, other values are not tested) -->
+		<param name="binSize" value="3600.0" />
+		<!-- Bus intersection delay in seconds: -1 uses the normal model (default); >= 0 replaces it at eligible intersections. Bus switches take precedence. Existing time, iteration and distance limits still apply. Buses are identified by transit routes with mode bus. -->
+		<param name="constantBusDelay" value="-1.0" />
+		<!-- Ending time of applying crossing delays (default: 24.0 * 3600.0) -->
+		<param name="endTime" value="86400.0" />
+		<param name="minimumDistanceBetweenDelays" value="30.0" />
+		<!-- Starting time of applying crossing delays, therefore of computing the flow (default: 0.0 * 3600.0). Out of these bounds, the default crossing penalty is applied. It can be set to 0 if needed in eqasim:crossingPenalty -->
+		<param name="startTime" value="0.0" />
+		<!-- Iteration from which the module starts to apply crossing penalties (default: 3) -->
+		<param name="startingIteration" value="3" />
+		<!-- Ending time of traffic light crossing delays (default: 23.0 * 3600.0) -->
+		<param name="tlEndTime" value="82800.0" />
+		<!-- Starting time of traffic light crossing delays (default: 5.0 * 3600.0) -->
+		<param name="tlStartTime" value="18000.0" />
+		<!-- Write traffic light delays interval in iterations (default: 1) -->
+		<param name="writeDelayInterval" value="1000" />
+	</module>
+	<module name="eqasim:networkCalibration" >
+		<!-- Whether the network-calibration module is active (default: false) -->
+		<param name="activate" value="true" />
+		<!-- Optional comma-separated selector of active components whose values are updated: penalty, freespeed, agent, or subpopulations. Active components not listed here use their configured input/default values. -->
+		<param name="calibrate" value="" />
+		<!-- Category-five links above this lane count are treated as category four (default: 1.0) -->
+		<param name="categoryFivePromotionLaneThreshold" value="1.0" />
+		<!-- Category-five links above this freespeed in km/h are treated as category four (default: 45) -->
+		<param name="categoryFivePromotionSpeedThreshold" value="45.0" />
+		<!-- Whether short-link capacities are corrected when the module is active (default: true) -->
+		<param name="correctCapacities" value="true" />
+		<!-- Counts CSV shared by flow-based calibration components; expected columns include linkId and count -->
+		<param name="countsFile" value="/Users/shailesh/code/skole/abmt/abmt2026-finalproject/Neuchatel_10pct/network_calibration_files/target_counts.csv" />
+		<!-- Maximum capacity in veh/h/lane used to scale road categories (default: 1900) -->
+		<param name="maxCapacity" value="2000.0" />
+		<!-- Minimum capacity in veh/h/lane used to scale road categories (default: 500) -->
+		<param name="minCapacity" value="500.0" />
+		<!-- Minimum speed used for capacity correction in km/h (default: 1.0) -->
+		<param name="minSpeed" value="1.0" />
+		<!-- Optional comma-separated selector: penalty, freespeed, agent, or subpopulations. When non-empty, it overrides the activate parameter of every child calibration group. -->
+		<param name="objective" value="freespeed,penalty,agent,subpopulations" />
+		<!-- Standard deviation of the normal distribution underlying the normalized log-normal toll-sensitivity multiplier (default: 0.5) -->
+		<param name="tollsSigma" value="0.5" />
+		<!-- Value of time in currency per hour, used to convert road tolls into routing disutility in seconds; passenger-car starting value, using CHF tolls (default: 15.0) -->
+		<param name="tollsValueOfTime" value="15.0" />
+		<parameterset type="agentAscsCalibration" >
+			<!-- Whether per-agent car-ASC calibration is active (default: false) -->
+			<param name="activate" value="true" />
+			<!-- Comma-separated population thresholds for scheduled grid rebuilds -->
+			<param name="gridRebuildMaxPopulations" value="1000,800,300" />
+			<!-- Comma-separated minimum cell sizes for scheduled grid rebuilds -->
+			<param name="gridRebuildMinCellSizes" value="800,500,100" />
+			<!-- OD-error weight between the median and third quartile (default: 1.5) -->
+			<param name="highCountWeight" value="1.1" />
+			<!-- OD-error weight below the first count quartile (default: 0.5) -->
+			<param name="lowCountWeight" value="1.0" />
+			<!-- OD-error weight between the first quartile and median (default: 1.0) -->
+			<param name="mediumCountWeight" value="1.05" />
+			<!-- OD-error weight above the third count quartile (default: 2.0) -->
+			<param name="veryHighCountWeight" value="1.2" />
+		</parameterset>
+		<parameterset type="costCalibration" >
+			<!-- Whether link-cost calibration is active (default: false) -->
+			<param name="activate" value="true" />
+			<!-- Semicolon-separated GeoJSON files defining cost-calibration regions -->
+			<param name="specialRegionPath" value="/Users/shailesh/code/skole/abmt/abmt2026-finalproject/Neuchatel_10pct/network_calibration_files/penalties_special_region_0.yml;/Users/shailesh/code/skole/abmt/abmt2026-finalproject/Neuchatel_10pct/network_calibration_files/penalties_special_region_1.yml;/Users/shailesh/code/skole/abmt/abmt2026-finalproject/Neuchatel_10pct/network_calibration_files/penalties_special_region_2.yml" />
+		</parameterset>
+		<parameterset type="freespeedCalibration" >
+			<!-- Whether freespeed calibration is active (default: false) -->
+			<param name="activate" value="true" />
+			<!-- Observed trips CSV used for freespeed calibration -->
+			<param name="observedTripsFile" value="/Users/shailesh/code/skole/abmt/abmt2026-finalproject/Neuchatel_10pct/network_calibration_files/target_travel_times.csv" />
+			<!-- Semicolon-separated GeoJSON files defining freespeed-calibration regions -->
+			<param name="specialRegionPath" value="/Users/shailesh/code/skole/abmt/abmt2026-finalproject/Neuchatel_10pct/network_calibration_files/freespeed_special_region_0.yml;/Users/shailesh/code/skole/abmt/abmt2026-finalproject/Neuchatel_10pct/network_calibration_files/freespeed_special_region_1.yml;/Users/shailesh/code/skole/abmt/abmt2026-finalproject/Neuchatel_10pct/network_calibration_files/freespeed_special_region_2.yml;/Users/shailesh/code/skole/abmt/abmt2026-finalproject/Neuchatel_10pct/network_calibration_files/freespeed_special_region_3.yml;/Users/shailesh/code/skole/abmt/abmt2026-finalproject/Neuchatel_10pct/network_calibration_files/freespeed_special_region_4.yml;/Users/shailesh/code/skole/abmt/abmt2026-finalproject/Neuchatel_10pct/network_calibration_files/freespeed_special_region_5.yml;/Users/shailesh/code/skole/abmt/abmt2026-finalproject/Neuchatel_10pct/network_calibration_files/freespeed_special_region_6.yml;/Users/shailesh/code/skole/abmt/abmt2026-finalproject/Neuchatel_10pct/network_calibration_files/freespeed_special_region_7.yml;/Users/shailesh/code/skole/abmt/abmt2026-finalproject/Neuchatel_10pct/network_calibration_files/freespeed_special_region_8.yml;/Users/shailesh/code/skole/abmt/abmt2026-finalproject/Neuchatel_10pct/network_calibration_files/freespeed_special_region_9.yml;/Users/shailesh/code/skole/abmt/abmt2026-finalproject/Neuchatel_10pct/network_calibration_files/freespeed_special_region_10.yml;/Users/shailesh/code/skole/abmt/abmt2026-finalproject/Neuchatel_10pct/network_calibration_files/freespeed_special_region_11.yml;/Users/shailesh/code/skole/abmt/abmt2026-finalproject/Neuchatel_10pct/network_calibration_files/freespeed_special_region_12.yml;/Users/shailesh/code/skole/abmt/abmt2026-finalproject/Neuchatel_10pct/network_calibration_files/freespeed_special_region_13.yml" />
+		</parameterset>
+		<parameterset type="subpopulationsCalibration" >
+			<!-- Whether subpopulation demand calibration is active (default: false) -->
+			<param name="activate" value="true" />
+		</parameterset>
+	</module>
+	<module name="eqasim:raptor" >
+		<param name="perTransfer_u" value="0.0" />
+		<param name="travelTimeBus_u_h" value="-1.584" />
+		<param name="travelTimeOther_u_h" value="-1.584" />
+		<param name="travelTimeRail_u_h" value="-1.0" />
+		<param name="travelTimeSubway_u_h" value="-1.122" />
+		<param name="travelTimeTram_u_h" value="-1.122" />
+		<param name="waitTime_u_h" value="-1.72" />
+		<param name="walkTime_u_h" value="-1.97" />
+	</module>
+	<module name="eqasim:sampledTransitDwell" >
+		<!-- Scale transit passenger access/egress times by 1 / eqasim.sampleSize. Fixed door times and schedule holding are unchanged. Default: false. -->
+		<param name="enabled" value="false" />
+	</module>
+	<module name="eqasim:termination" >
+		<param name="historyFile" value="null" />
+		<param name="horizon" value="10" />
+		<param name="minimumIterations" value="0" />
+		<param name="modes" value="walk,bike,pt,car,car_passenger,truck,outside" />
+		<param name="smoothing" value="20" />
+		<param name="threshold" value="1.0E-7" />
+	</module>
+	<module name="facilities" >
+		<param name="inputFacilitiesFile" value="neuchatel_facilities.xml.gz" />
+	</module>
+	<module name="global" >
+		<!-- "global" number of threads.  This number is used, e.g., for replanning, but NOT in QSim.  This can typically be set to as many cores as you have available, or possibly even slightly more. -->
+		<param name="numberOfThreads" value="10" />
+		<param name="randomSeed" value="518745" />
+	</module>
+	<module name="households" >
+		<param name="inputFile" value="neuchatel_households.xml.gz" />
+	</module>
+	<module name="linkStats" >
+		<!-- Specifies over how many iterations the link volumes should be averaged that are used for the link statistics. Use 1 or 0 to only use the link volumes of a single iteration. This values cannot be larger than the value specified for writeLinkStatsInterval -->
+		<param name="averageLinkStatsOverIterations" value="8" />
+		<!-- Specifies how often the link stats should be calculated and written. Use 0 to disable the generation of link stats. -->
+		<param name="writeLinkStatsInterval" value="70" />
+	</module>
+	<module name="network" >
+		<param name="inputNetworkFile" value="neuchatel_network.xml.gz" />
+	</module>
+	<module name="plans" >
+		<param name="inputPlansFile" value="neuchatel_population.xml.gz" />
+		<!-- Defines how departure times are interpreted in rerouting applications. If set to 'ignoreDelays', the departure time of a trip when routing along a plan will always be the nominal (plan-based) activity end time. If set to 'shiftActivityEndTimes', routing along a plan will accumulate travel times and shift activity end times if necessary -->
+		<param name="tripDurationHandling" value="shiftActivityEndTimes" />
+	</module>
+	<module name="ptZones" >
+		<param name="pricingDescriptionPath" value="pricingDescription.xml" />
+		<param name="ptZonesFilePath" value="gtfs_zones.csv" />
+		<param name="sbbDistancesPath" value="SBB_all_distances.csv" />
+	</module>
+	<module name="qsim" >
+		<param name="endTime" value="30:00:00" />
+		<param name="flowCapacityFactor" value="0.1" />
+		<!-- If link dynamics is set as SeepageQ, set to true if seep mode do not consumes any space on the link. Default is false. -->
+		<param name="isSeepModeStorageFree" value="true" />
+		<!-- default: FIFO; options: FIFO PassingQ SeepageQ -->
+		<param name="linkDynamics" value="SeepageQ" />
+		<!-- [comma-separated list] Defines which modes are congested modes. Technically, these are the modes that the departure handler of the netsimengine handles.  Effective cell size, effective lane width, flow capacity factor, and storage capacity factor need to be set with diligence.  Need to be vehicular modes to make sense. -->
+		<param name="mainMode" value="car,truck,bike" />
+		<!-- Number of threads used for the QSim.  Note that this setting is independent from the "global" threads setting.  In contrast to earlier versions, the non-parallel special version is no longer there. -->
+		<param name="numberOfThreads" value="10" />
+		<param name="storageCapacityFactor" value="0.1778279410038923" />
+		<!-- If vehicles should all be the same default vehicle, or come from the vehicles file, or something else.  Possible values:  defaultVehicle modeVehicleTypesFromVehiclesData fromVehiclesData -->
+		<param name="vehiclesSource" value="fromVehiclesData" />
+	</module>
+	<module name="replanning" >
+		<!-- maximum number of plans per agent.  ``0'' means ``infinity''.  Currently (2010), ``5'' is a good number -->
+		<param name="maxAgentPlanMemorySize" value="1" />
+		<!-- strategyName of PlanSelector for plans removal.  Possible defaults: WorstPlanSelector SelectRandom SelectExpBetaForRemoval ChangeExpBetaForRemoval PathSizeLogitSelectorForRemoval . The current default, WorstPlanSelector is not a good choice from a discrete choice theoretical perspective. Alternatives, however, have not been systematically tested. kai, feb'12 -->
+		<param name="planSelectorForRemoval" value="NonSelectedPlanSelector" />
+		<parameterset type="strategysettings" >
+			<!-- strategyName of strategy.  Possible default names: SelectRandom BestScore KeepLastSelected ChangeExpBeta SelectExpBeta SelectPathSizeLogit      (selectors), ReRouteTimeAllocationMutatorTimeAllocationMutator_ReRouteChangeSingleTripModeChangeTripModeSubtourModeChoice (innovative strategies). -->
+			<param name="strategyName" value="DiscreteModeChoice" />
+			<!-- weight of a strategy: for each agent, a strategy will be selected with a probability proportional to its weight -->
+			<param name="weight" value="0.05" />
+		</parameterset>
+		<parameterset type="strategysettings" >
+			<param name="strategyName" value="KeepLastSelected" />
+			<param name="weight" value="0.9" />
+		</parameterset>
+		<parameterset type="strategysettings" >
+			<param name="strategyName" value="ReRoute" />
+			<!-- subpopulation to which the strategy applies. "null" refers to the default population, that is, the set of persons for which no explicit subpopulation is defined (ie no subpopulation attribute) -->
+			<param name="subpopulation" value="freight" />
+			<param name="weight" value="0.05" />
+		</parameterset>
+		<parameterset type="strategysettings" >
+			<param name="strategyName" value="KeepLastSelected" />
+			<param name="subpopulation" value="freight" />
+			<param name="weight" value="0.95" />
+		</parameterset>
+		<parameterset type="strategysettings" >
+			<param name="strategyName" value="ReRoute" />
+			<param name="subpopulation" value="crossborder" />
+			<param name="weight" value="0.05" />
+		</parameterset>
+		<parameterset type="strategysettings" >
+			<param name="strategyName" value="KeepLastSelected" />
+			<param name="subpopulation" value="crossborder" />
+			<param name="weight" value="0.95" />
+		</parameterset>
+		<parameterset type="strategysettings" >
+			<param name="strategyName" value="ReRoute" />
+			<param name="weight" value="0.05" />
+		</parameterset>
+	</module>
+	<module name="routing" >
+		<!-- Defines how access and egress to main mode is simulated. Either of [none, accessEgressModeToLink, walkConstantTimeToLink, accessEgressModeToLinkPlusTimeConstant], Current default=none which means no access or egress trips are simulated. -->
+		<param name="accessEgressType" value="accessEgressModeToLink" />
+		<!-- All the modes for which the router is supposed to generate network routes (like car) -->
+		<param name="networkModes" value="car,car_passenger,truck,bike" />
+		<parameterset type="teleportedModeParameters" >
+			<param name="beelineDistanceFactor" value="1.0" />
+			<param name="mode" value="outside" />
+			<!-- Speed for a teleported mode. Travel time = (<beeline distance> * beelineDistanceFactor) / teleportedModeSpeed. Insert a line like this for every such mode. -->
+			<param name="teleportedModeSpeed" value="1000.0" />
+		</parameterset>
+		<parameterset type="teleportedModeParameters" >
+			<param name="mode" value="walk" />
+			<param name="teleportedModeSpeed" value="1.3" />
+		</parameterset>
+		<parameterset type="teleportedModeParameters" >
+			<param name="beelineDistanceFactor" value="1.0" />
+			<param name="mode" value="walk_loop" />
+			<param name="teleportedModeSpeed" value="1.3" />
+		</parameterset>
+		<parameterset type="teleportedModeParameters" >
+			<param name="beelineDistanceFactor" value="1.0" />
+			<param name="mode" value="pt_loop" />
+			<param name="teleportedModeSpeed" value="1000.0" />
+		</parameterset>
+		<parameterset type="teleportedModeParameters" >
+			<param name="beelineDistanceFactor" value="1.0" />
+			<param name="mode" value="bike_loop" />
+			<param name="teleportedModeSpeed" value="4.0" />
+		</parameterset>
+		<parameterset type="teleportedModeParameters" >
+			<param name="beelineDistanceFactor" value="1.0" />
+			<param name="mode" value="car_loop" />
+			<param name="teleportedModeSpeed" value="1000.0" />
+		</parameterset>
+		<parameterset type="teleportedModeParameters" >
+			<param name="beelineDistanceFactor" value="1.0" />
+			<param name="mode" value="car_passenger_loop" />
+			<param name="teleportedModeSpeed" value="1000.0" />
+		</parameterset>
+		<parameterset type="teleportedModeParameters" >
+			<param name="beelineDistanceFactor" value="1.0" />
+			<param name="mode" value="remote_walk" />
+			<param name="teleportedModeSpeed" value="1.3" />
+		</parameterset>
+	</module>
+	<module name="scoring" >
+		<!-- write a plans file in each iteration directory which contains what each agent actually did, and the score it received. -->
+		<param name="writeExperiencedPlans" value="false" />
+		<parameterset type="scoringParameters" >
+			<param name="marginalUtilityOfMoney" value="0.0" />
+			<param name="waitingPt" value="-1.0" />
+			<parameterset type="activityParams" >
+				<param name="activityType" value="dummy" />
+				<!-- typical duration of activity.  needs to be defined and non-zero.  in sec. -->
+				<param name="typicalDuration" value="02:00:00" />
+			</parameterset>
+			<parameterset type="activityParams" >
+				<param name="activityType" value="car interaction" />
+				<param name="typicalDuration" value="undefined" />
+			</parameterset>
+			<parameterset type="activityParams" >
+				<param name="activityType" value="pt interaction" />
+				<param name="typicalDuration" value="undefined" />
+			</parameterset>
+			<parameterset type="activityParams" >
+				<param name="activityType" value="bike interaction" />
+				<param name="typicalDuration" value="undefined" />
+			</parameterset>
+			<parameterset type="activityParams" >
+				<param name="activityType" value="drt interaction" />
+				<param name="typicalDuration" value="undefined" />
+			</parameterset>
+			<parameterset type="activityParams" >
+				<param name="activityType" value="taxi interaction" />
+				<param name="typicalDuration" value="undefined" />
+			</parameterset>
+			<parameterset type="activityParams" >
+				<param name="activityType" value="other interaction" />
+				<param name="typicalDuration" value="undefined" />
+			</parameterset>
+			<parameterset type="activityParams" >
+				<param name="activityType" value="walk interaction" />
+				<param name="typicalDuration" value="undefined" />
+			</parameterset>
+			<parameterset type="activityParams" >
+				<param name="activityType" value="home" />
+				<param name="scoringThisActivityAtAll" value="false" />
+				<param name="typicalDuration" value="undefined" />
+			</parameterset>
+			<parameterset type="activityParams" >
+				<param name="activityType" value="work" />
+				<param name="scoringThisActivityAtAll" value="false" />
+				<param name="typicalDuration" value="undefined" />
+			</parameterset>
+			<parameterset type="activityParams" >
+				<param name="activityType" value="education" />
+				<param name="scoringThisActivityAtAll" value="false" />
+				<param name="typicalDuration" value="undefined" />
+			</parameterset>
+			<parameterset type="activityParams" >
+				<param name="activityType" value="shop" />
+				<param name="scoringThisActivityAtAll" value="false" />
+				<param name="typicalDuration" value="undefined" />
+			</parameterset>
+			<parameterset type="activityParams" >
+				<param name="activityType" value="leisure" />
+				<param name="scoringThisActivityAtAll" value="false" />
+				<param name="typicalDuration" value="undefined" />
+			</parameterset>
+			<parameterset type="activityParams" >
+				<param name="activityType" value="other" />
+				<param name="scoringThisActivityAtAll" value="false" />
+				<param name="typicalDuration" value="undefined" />
+			</parameterset>
+			<parameterset type="activityParams" >
+				<param name="activityType" value="freight_loading" />
+				<param name="scoringThisActivityAtAll" value="false" />
+				<param name="typicalDuration" value="undefined" />
+			</parameterset>
+			<parameterset type="activityParams" >
+				<param name="activityType" value="freight_unloading" />
+				<param name="scoringThisActivityAtAll" value="false" />
+				<param name="typicalDuration" value="undefined" />
+			</parameterset>
+			<parameterset type="activityParams" >
+				<param name="activityType" value="outside" />
+				<param name="scoringThisActivityAtAll" value="false" />
+				<param name="typicalDuration" value="undefined" />
+			</parameterset>
+			<parameterset type="activityParams" >
+				<param name="activityType" value="home_secondary" />
+				<param name="scoringThisActivityAtAll" value="false" />
+				<param name="typicalDuration" value="undefined" />
+			</parameterset>
+			<parameterset type="activityParams" >
+				<param name="activityType" value="work_secondary" />
+				<param name="scoringThisActivityAtAll" value="false" />
+				<param name="typicalDuration" value="undefined" />
+			</parameterset>
+			<parameterset type="activityParams" >
+				<param name="activityType" value="education_secondary" />
+				<param name="scoringThisActivityAtAll" value="false" />
+				<param name="typicalDuration" value="undefined" />
+			</parameterset>
+			<parameterset type="activityParams" >
+				<param name="activityType" value="border" />
+				<param name="scoringThisActivityAtAll" value="false" />
+				<param name="typicalDuration" value="undefined" />
+			</parameterset>
+			<parameterset type="activityParams" >
+				<param name="activityType" value="car_passenger interaction" />
+				<param name="scoringThisActivityAtAll" value="false" />
+				<param name="typicalDuration" value="undefined" />
+			</parameterset>
+			<parameterset type="activityParams" >
+				<param name="activityType" value="truck interaction" />
+				<param name="scoringThisActivityAtAll" value="false" />
+				<param name="typicalDuration" value="undefined" />
+			</parameterset>
+			<parameterset type="activityParams" >
+				<param name="activityType" value="ride interaction" />
+				<param name="scoringThisActivityAtAll" value="false" />
+				<param name="typicalDuration" value="undefined" />
+			</parameterset>
+			<parameterset type="activityParams" >
+				<param name="activityType" value="outside interaction" />
+				<param name="scoringThisActivityAtAll" value="false" />
+				<param name="typicalDuration" value="undefined" />
+			</parameterset>
+			<parameterset type="activityParams" >
+				<param name="activityType" value="walk_loop interaction" />
+				<param name="scoringThisActivityAtAll" value="false" />
+				<param name="typicalDuration" value="undefined" />
+			</parameterset>
+			<parameterset type="activityParams" >
+				<param name="activityType" value="pt_loop interaction" />
+				<param name="scoringThisActivityAtAll" value="false" />
+				<param name="typicalDuration" value="undefined" />
+			</parameterset>
+			<parameterset type="activityParams" >
+				<param name="activityType" value="bike_loop interaction" />
+				<param name="scoringThisActivityAtAll" value="false" />
+				<param name="typicalDuration" value="undefined" />
+			</parameterset>
+			<parameterset type="activityParams" >
+				<param name="activityType" value="car_loop interaction" />
+				<param name="scoringThisActivityAtAll" value="false" />
+				<param name="typicalDuration" value="undefined" />
+			</parameterset>
+			<parameterset type="activityParams" >
+				<param name="activityType" value="car_passenger_loop interaction" />
+				<param name="scoringThisActivityAtAll" value="false" />
+				<param name="typicalDuration" value="undefined" />
+			</parameterset>
+			<parameterset type="activityParams" >
+				<param name="activityType" value="remote_walk interaction" />
+				<param name="scoringThisActivityAtAll" value="false" />
+				<param name="typicalDuration" value="undefined" />
+			</parameterset>
+			<parameterset type="modeParams" >
+				<!-- [utils/hr] additional marginal utility of traveling.  normally negative.  this comes on top of the opportunity cost of time -->
+				<param name="marginalUtilityOfTraveling_util_hr" value="-1.0" />
+				<param name="mode" value="car" />
+			</parameterset>
+			<parameterset type="modeParams" >
+				<param name="marginalUtilityOfTraveling_util_hr" value="-1.0" />
+				<param name="mode" value="pt" />
+			</parameterset>
+			<parameterset type="modeParams" >
+				<param name="marginalUtilityOfTraveling_util_hr" value="-1.0" />
+				<param name="mode" value="walk" />
+			</parameterset>
+			<parameterset type="modeParams" >
+				<param name="marginalUtilityOfTraveling_util_hr" value="-1.0" />
+				<param name="mode" value="bike" />
+			</parameterset>
+			<parameterset type="modeParams" >
+				<param name="mode" value="ride" />
+			</parameterset>
+			<parameterset type="modeParams" >
+				<param name="mode" value="other" />
+			</parameterset>
+			<parameterset type="modeParams" >
+				<param name="marginalUtilityOfTraveling_util_hr" value="-1.0" />
+				<param name="mode" value="car_passenger" />
+			</parameterset>
+			<parameterset type="modeParams" >
+				<param name="marginalUtilityOfTraveling_util_hr" value="-1.0" />
+				<param name="mode" value="truck" />
+			</parameterset>
+			<parameterset type="modeParams" >
+				<param name="marginalUtilityOfTraveling_util_hr" value="-1.0" />
+				<param name="mode" value="outside" />
+			</parameterset>
+			<parameterset type="modeParams" >
+				<param name="marginalUtilityOfTraveling_util_hr" value="-1.0" />
+				<param name="mode" value="walk_loop" />
+			</parameterset>
+			<parameterset type="modeParams" >
+				<param name="marginalUtilityOfTraveling_util_hr" value="-1.0" />
+				<param name="mode" value="pt_loop" />
+			</parameterset>
+			<parameterset type="modeParams" >
+				<param name="marginalUtilityOfTraveling_util_hr" value="-1.0" />
+				<param name="mode" value="bike_loop" />
+			</parameterset>
+			<parameterset type="modeParams" >
+				<param name="marginalUtilityOfTraveling_util_hr" value="-1.0" />
+				<param name="mode" value="car_loop" />
+			</parameterset>
+			<parameterset type="modeParams" >
+				<param name="marginalUtilityOfTraveling_util_hr" value="-1.0" />
+				<param name="mode" value="car_passenger_loop" />
+			</parameterset>
+			<parameterset type="modeParams" >
+				<param name="marginalUtilityOfTraveling_util_hr" value="-1.0" />
+				<param name="mode" value="remote_walk" />
+			</parameterset>
+		</parameterset>
+	</module>
+	<module name="swissRailRaptor" >
+		<!-- Sets whether intermodal access and egress modes are selected by least cost (default) or randomly chosen out of the available access / egress modes. -->
+		<param name="intermodalAccessEgressModeSelection" value="CalcLeastCostModePerStop" />
+		<param name="intermodalLegOnlyHandling" value="forbid" />
+		<!-- Possible values: Default,Individual -->
+		<param name="scoringParameters" value="Default" />
+		<!-- Defines whether all potential transfers are precomputed at the beginning of the simulation (Initial) or whether they are constructed on-demand when needed (Adaptive). The former incurs potentially long up-front caclulations, but quicker routing. The latter avoids any initial computation, but may require longer routing time. Additionally, you may use Online, which will not cache adaptively calculated transfers. This will lead to largely reduced memory use, but drastically increased routing times. -->
+		<param name="transferCalculation" value="Initial" />
+		<param name="transferPenaltyBaseCost" value="0.0" />
+		<param name="transferPenaltyCostPerTravelTimeHour" value="0.0" />
+		<param name="transferPenaltyMaxCost" value="Infinity" />
+		<param name="transferPenaltyMinCost" value="-Infinity" />
+		<!-- time deducted from transfer walk leg during transfers between pt legs in order to avoid missing a vehicle by a few seconds due to delays. -->
+		<param name="transferWalkMargin" value="5.0" />
+		<!-- If true, SwissRailRaptor tries to detect when agents cannot board a vehicle in the previous iteration because it is already full and tries to find an alternative route instead. -->
+		<param name="useCapacityConstraints" value="false" />
+		<!-- Select intermodal access/egress modes from IntermodalAccessEgressParameterSets (true) or restrict access/egress modes to walk (false), i.e. disable intermodal routing. -->
+		<param name="useIntermodalAccessEgress" value="false" />
+		<param name="useModeMappingForPassengers" value="false" />
+		<param name="useRangeQuery" value="false" />
+		<parameterset type="modeToModeTransferPenalty" >
+			<!-- from Transfer PT Sub-Mode -->
+			<param name="fromMode" value="bus" />
+			<!-- to Transfer PT Sub-Mode -->
+			<param name="toMode" value="bus" />
+			<!-- Transfer Penalty per Transfer between modes -->
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="bus" />
+			<param name="toMode" value="rail" />
+			<param name="transferPenalty" value="0.218" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="bus" />
+			<param name="toMode" value="subway" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="bus" />
+			<param name="toMode" value="ferry" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="bus" />
+			<param name="toMode" value="tram" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="bus" />
+			<param name="toMode" value="funicular" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="bus" />
+			<param name="toMode" value="cable-car" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="bus" />
+			<param name="toMode" value="gondola" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="bus" />
+			<param name="toMode" value="other" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="rail" />
+			<param name="toMode" value="bus" />
+			<param name="transferPenalty" value="0.218" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="rail" />
+			<param name="toMode" value="rail" />
+			<param name="transferPenalty" value="0.101" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="rail" />
+			<param name="toMode" value="subway" />
+			<param name="transferPenalty" value="0.218" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="rail" />
+			<param name="toMode" value="ferry" />
+			<param name="transferPenalty" value="0.218" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="rail" />
+			<param name="toMode" value="tram" />
+			<param name="transferPenalty" value="0.218" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="rail" />
+			<param name="toMode" value="funicular" />
+			<param name="transferPenalty" value="0.218" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="rail" />
+			<param name="toMode" value="cable-car" />
+			<param name="transferPenalty" value="0.218" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="rail" />
+			<param name="toMode" value="gondola" />
+			<param name="transferPenalty" value="0.218" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="rail" />
+			<param name="toMode" value="other" />
+			<param name="transferPenalty" value="0.218" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="subway" />
+			<param name="toMode" value="bus" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="subway" />
+			<param name="toMode" value="rail" />
+			<param name="transferPenalty" value="0.218" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="subway" />
+			<param name="toMode" value="subway" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="subway" />
+			<param name="toMode" value="ferry" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="subway" />
+			<param name="toMode" value="tram" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="subway" />
+			<param name="toMode" value="funicular" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="subway" />
+			<param name="toMode" value="cable-car" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="subway" />
+			<param name="toMode" value="gondola" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="subway" />
+			<param name="toMode" value="other" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="ferry" />
+			<param name="toMode" value="bus" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="ferry" />
+			<param name="toMode" value="rail" />
+			<param name="transferPenalty" value="0.218" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="ferry" />
+			<param name="toMode" value="subway" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="ferry" />
+			<param name="toMode" value="ferry" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="ferry" />
+			<param name="toMode" value="tram" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="ferry" />
+			<param name="toMode" value="funicular" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="ferry" />
+			<param name="toMode" value="cable-car" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="ferry" />
+			<param name="toMode" value="gondola" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="ferry" />
+			<param name="toMode" value="other" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="tram" />
+			<param name="toMode" value="bus" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="tram" />
+			<param name="toMode" value="rail" />
+			<param name="transferPenalty" value="0.218" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="tram" />
+			<param name="toMode" value="subway" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="tram" />
+			<param name="toMode" value="ferry" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="tram" />
+			<param name="toMode" value="tram" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="tram" />
+			<param name="toMode" value="funicular" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="tram" />
+			<param name="toMode" value="cable-car" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="tram" />
+			<param name="toMode" value="gondola" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="tram" />
+			<param name="toMode" value="other" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="funicular" />
+			<param name="toMode" value="bus" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="funicular" />
+			<param name="toMode" value="rail" />
+			<param name="transferPenalty" value="0.218" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="funicular" />
+			<param name="toMode" value="subway" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="funicular" />
+			<param name="toMode" value="ferry" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="funicular" />
+			<param name="toMode" value="tram" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="funicular" />
+			<param name="toMode" value="funicular" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="funicular" />
+			<param name="toMode" value="cable-car" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="funicular" />
+			<param name="toMode" value="gondola" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="funicular" />
+			<param name="toMode" value="other" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="cable-car" />
+			<param name="toMode" value="bus" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="cable-car" />
+			<param name="toMode" value="rail" />
+			<param name="transferPenalty" value="0.218" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="cable-car" />
+			<param name="toMode" value="subway" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="cable-car" />
+			<param name="toMode" value="ferry" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="cable-car" />
+			<param name="toMode" value="tram" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="cable-car" />
+			<param name="toMode" value="funicular" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="cable-car" />
+			<param name="toMode" value="cable-car" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="cable-car" />
+			<param name="toMode" value="gondola" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="cable-car" />
+			<param name="toMode" value="other" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="gondola" />
+			<param name="toMode" value="bus" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="gondola" />
+			<param name="toMode" value="rail" />
+			<param name="transferPenalty" value="0.218" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="gondola" />
+			<param name="toMode" value="subway" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="gondola" />
+			<param name="toMode" value="ferry" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="gondola" />
+			<param name="toMode" value="tram" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="gondola" />
+			<param name="toMode" value="funicular" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="gondola" />
+			<param name="toMode" value="cable-car" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="gondola" />
+			<param name="toMode" value="gondola" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="gondola" />
+			<param name="toMode" value="other" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="other" />
+			<param name="toMode" value="bus" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="other" />
+			<param name="toMode" value="rail" />
+			<param name="transferPenalty" value="0.218" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="other" />
+			<param name="toMode" value="subway" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="other" />
+			<param name="toMode" value="ferry" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="other" />
+			<param name="toMode" value="tram" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="other" />
+			<param name="toMode" value="funicular" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="other" />
+			<param name="toMode" value="cable-car" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="other" />
+			<param name="toMode" value="gondola" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+		<parameterset type="modeToModeTransferPenalty" >
+			<param name="fromMode" value="other" />
+			<param name="toMode" value="other" />
+			<param name="transferPenalty" value="0.177" />
+		</parameterset>
+	</module>
+	<module name="transit" >
+		<!-- Input file containing the transit schedule to be simulated. -->
+		<param name="transitScheduleFile" value="neuchatel_transit_schedule.xml.gz" />
+		<!-- Set this parameter to true if transit should be simulated, false if not. -->
+		<param name="useTransit" value="true" />
+		<!-- Input file containing the vehicles used by the departures in the transit schedule. -->
+		<param name="vehiclesFile" value="neuchatel_transit_vehicles.xml.gz" />
+	</module>
+	<module name="transitRouter" >
+		<!-- additional time the router allocates when a line switch happens. Can be interpreted as a 'safety' time that agents need to safely transfer from one line to another -->
+		<param name="additionalTransferTime" value="5.0" />
+		<!-- Factor with which direct walk generalized cost is multiplied before it is compared to the pt generalized cost.  Set to a very high value to reduce direct walk results. -->
+		<param name="directWalkFactor" value="3.0" />
+		<!-- step size to increase searchRadius if no stops are found -->
+		<param name="extensionRadius" value="400.0" />
+		<!-- maximum beeline distance between stops that agents could transfer to by walking -->
+		<param name="maxBeelineWalkConnectionDistance" value="300.0" />
+		<!-- the radius in which stop locations are searched, given a start or target coordinate -->
+		<param name="searchRadius" value="400.0" />
+	</module>
+	<module name="travelTimeCalculator" >
+		<!-- (only for backwards compatibility; only used if separateModes==false && + filterModes==true)  Transport modes that will be respected by the travel time collector. 'car' is default which includes also buses from the pt simulation module. -->
+		<param name="analyzedModes" value="car,truck,car_passenger" />
+		<!-- (only for backwards compatiblity; only used if separateModes==false)  Only modes included in analyzedModes are included. -->
+		<param name="filterModes" value="true" />
+		<!-- (only for backwards compatibility) If false, link travel times are measured and aggregated over all vehicles using the link. -->
+		<param name="separateModes" value="false" />
+	</module>
+	<module name="vehicles" >
+		<param name="vehiclesFile" value="neuchatel_vehicles.xml.gz" />
+	</module>
+
+</config>

@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_4a6a2a5ad52e2b1f6e1cb061794f1509 {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+</head>
+<body>
+    
+    
+<script>
+window.addEventListener('load', function () {
+  var MAP = map_4a6a2a5ad52e2b1f6e1cb061794f1509;
+  var LAYER = geo_json_1222a36e5ce107c87c565c06b6e60feb;
+  var CONFIG = {"after": {"menu": "Bike share \u2014 calibration baseline", "title": "Bike share \u2014 calibration baseline (%)", "breaks": [1, 2, 3, 4, 6, 1000000000000000.0], "colors": ["#c6dbef", "#9ecae1", "#6baed6", "#4292c6", "#2171b5", "#08306b"], "labels": ["0\u20131", "1\u20132", "2\u20133", "3\u20134", "4\u20136", "> 6"]}, "before": {"menu": "Bike share \u2014 pre calibration", "title": "Bike share \u2014 pre calibration (%)", "breaks": [1, 2, 3, 4, 6, 1000000000000000.0], "colors": ["#c6dbef", "#9ecae1", "#6baed6", "#4292c6", "#2171b5", "#08306b"], "labels": ["0\u20131", "1\u20132", "2\u20133", "3\u20134", "4\u20136", "> 6"]}, "delta": {"menu": "Change (percentage points)", "title": "Change in bike share (percentage points)", "breaks": [-3, -2, -1, -0.5, 1000000000000000.0], "colors": ["#08306b", "#2171b5", "#4292c6", "#6baed6", "#c6dbef"], "labels": ["\u2264 -3", "-3 to -2", "-2 to -1", "-1 to -0.5", "> -0.5"]}};
+  var BASE_STYLE = {"fillOpacity": 0.8, "color": "#777777", "weight": 1, "opacity": 0.8};
+  var COLOR_PROPERTY = "fillColor";
+  var current = "after";
+
+  function colorFor(metric, value) {
+    var cfg = CONFIG[metric];
+    if (value === null || value === undefined || Number.isNaN(Number(value))) {
+      return cfg.special ? cfg.special.color : '#cccccc';
+    }
+    for (var i = 0; i < cfg.breaks.length; i++) {
+      if (value <= cfg.breaks[i]) return cfg.colors[i];
+    }
+    return cfg.colors[cfg.colors.length - 1];
+  }
+
+  function legendRow(color, label) {
+    return '<div style="display:flex;align-items:center;margin:1px 0;">' +
+           '<span style="display:inline-block;width:16px;height:10px;margin-right:6px;background:' +
+           color + ';border:1px solid rgba(0,0,0,0.15);"></span>' +
+           '<span>' + label + '</span></div>';
+  }
+
+  function restyle() {
+    LAYER.setStyle(function (feature) {
+      var style = Object.assign({}, BASE_STYLE);
+      style[COLOR_PROPERTY] = colorFor(current, feature.properties[current]);
+      return style;
+    });
+    var cfg = CONFIG[current];
+    var rows = cfg.labels.map(function (label, i) {
+      return legendRow(cfg.colors[i], label);
+    }).join('');
+    if (cfg.special) rows += legendRow(cfg.special.color, cfg.special.label);
+    document.getElementById('municipality-legend-title').textContent = cfg.title;
+    document.getElementById('municipality-legend-body').innerHTML = rows;
+  }
+
+  var legend = L.control({position: "bottomright"});
+  legend.onAdd = function () {
+    var div = L.DomUtil.create('div');
+    div.style.cssText = 'background:rgba(255,255,255,0.93);padding:8px 10px;border-radius:6px;' +
+                        'box-shadow:0 1px 5px rgba(0,0,0,0.3);font:12px/1.4 sans-serif;color:#222;';
+    div.innerHTML = '<div id="municipality-legend-title" style="font-weight:600;margin-bottom:5px;"></div>' +
+                    '<select id="municipality-metric" style="margin-bottom:6px;font-size:12px;">' +
+                    "<option value=\"after\">Bike share \u2014 calibration baseline</option><option value=\"before\">Bike share \u2014 pre calibration</option><option value=\"delta\">Change (percentage points)</option>" + '</select><div id="municipality-legend-body"></div>';
+    L.DomEvent.disableClickPropagation(div);
+    return div;
+  };
+  legend.addTo(MAP);
+
+  document.getElementById('municipality-metric').addEventListener('change', function () {
+    current = this.value;
+    restyle();
+  });
+  restyle();
+});
+</script>
+    
+            <div class="folium-map" id="map_4a6a2a5ad52e2b1f6e1cb061794f1509" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_4a6a2a5ad52e2b1f6e1cb061794f1509 = L.map(
+                "map_4a6a2a5ad52e2b1f6e1cb061794f1509",
+                {
+                    center: [47.00202117165018, 6.768108274591892],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 10,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_4a6a2a5ad52e2b1f6e1cb061794f1509);
+
+            
+
+        
+    
+            var tile_layer_20694b727bbe2885524d2931f99ea716 = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 16,
+  "maxNativeZoom": 16,
+  "noWrap": false,
+  "attribution": "Tiles \u0026copy; Esri \u0026mdash; Esri, DeLorme, NAVTEQ",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_20694b727bbe2885524d2931f99ea716.addTo(map_4a6a2a5ad52e2b1f6e1cb061794f1509);
+        
+    
+        function geo_json_1222a36e5ce107c87c565c06b6e60feb_styler(feature) {
+            switch(feature.id) {
+                case "0": case "1": case "2": case "3": case "4": case "6": case "7": case "12": case "13": case "14": case "17": case "21": case "22": case "23": case "26": 
+                    return {"color": "#777777", "fillColor": "#9ecae1", "fillOpacity": 0.8, "opacity": 0.8, "weight": 1};
+                case "5": 
+                    return {"color": "#777777", "fillColor": "#4292c6", "fillOpacity": 0.8, "opacity": 0.8, "weight": 1};
+                case "8": case "10": case "11": case "16": case "24": 
+                    return {"color": "#777777", "fillColor": "#c6dbef", "fillOpacity": 0.8, "opacity": 0.8, "weight": 1};
+                case "19": 
+                    return {"color": "#777777", "fillColor": "#2171b5", "fillOpacity": 0.8, "opacity": 0.8, "weight": 1};
+                case "25": 
+                    return {"color": "#777777", "fillColor": "#08306b", "fillOpacity": 0.8, "opacity": 0.8, "weight": 1};
+                default:
+                    return {"color": "#777777", "fillColor": "#6baed6", "fillOpacity": 0.8, "opacity": 0.8, "weight": 1};
+            }
+        }
+
+        function geo_json_1222a36e5ce107c87c565c06b6e60feb_onEachFeature(feature, layer) {
+            (function propagate(parent){
+                if (typeof parent.eachLayer !== "function") {return;}
+                parent.eachLayer(function (child) {
+                    if (child.feature === undefined) { child.feature = feature; }
+                    propagate(child);
+                })
+            })(layer)
+
+            layer.on({
+            });
+        };
+        var geo_json_1222a36e5ce107c87c565c06b6e60feb = L.geoJson(null, {
+                onEachFeature: geo_json_1222a36e5ce107c87c565c06b6e60feb_onEachFeature,
+            
+                style: geo_json_1222a36e5ce107c87c565c06b6e60feb_styler,
+            ...{
+}
+        });
+
+        function geo_json_1222a36e5ce107c87c565c06b6e60feb_add (data) {
+            geo_json_1222a36e5ce107c87c565c06b6e60feb
+                .addData(data);
+        }
+            geo_json_1222a36e5ce107c87c565c06b6e60feb_add({"features": [{"geometry": {"coordinates": [[[6.739021638013455, 46.952942475545456], [6.742974423628699, 46.953056547833846], [6.7518251586023394, 46.949241981476725], [6.755593103956212, 46.9525029388544], [6.76240906225522, 46.95371286893247], [6.768208586711063, 46.957435173861974], [6.783479359790087, 46.96031228678231], [6.78410110684947, 46.96319439717953], [6.792231873118343, 46.964500010717934], [6.8008833755966105, 46.96229721778124], [6.804508036472598, 46.96419993145677], [6.80785537523751, 46.96336387787439], [6.821495115718153, 46.971273320628875], [6.832051128945395, 46.967488757538], [6.829355797530507, 46.966466941420514], [6.834764527840209, 46.95991998116091], [6.839535124828164, 46.9621579512783], [6.842711722366742, 46.95889122479329], [6.850817181231816, 46.9601745530077], [6.853710597302073, 46.958705150300766], [6.856978406426821, 46.960251041766654], [6.861289305189782, 46.9576822167432], [6.864765393355029, 46.96065021009888], [6.874445827022964, 46.95593083424561], [6.8712690971134895, 46.94575929631263], [6.867159053738224, 46.949336986065155], [6.847016350732255, 46.9533724024722], [6.8422089682821206, 46.9485798429435], [6.829396416872383, 46.94208952044194], [6.827117236825139, 46.94039519788021], [6.813999376528088, 46.943526648521676], [6.810070602259625, 46.940293727057956], [6.797621649501942, 46.93902818921275], [6.784425469982978, 46.945232279981994], [6.783476616095023, 46.94978756007609], [6.781215131700376, 46.94995448784036], [6.760697216216059, 46.94052430359184], [6.749685192903085, 46.939945720255594], [6.750889192300387, 46.944378771923716], [6.739021638013455, 46.952942475545456]]], "type": "Polygon"}, "id": "0", "properties": {"bike_share_after": 1.58, "bike_share_before": 2.29, "delta_fmt": "-0.7 pp", "delta_pp": -0.71, "municipality_id": 6404, "name": "Boudry", "share_after_ci": "1.6% (1.1\u20132.3)", "share_before_ci": "2.3% (1.7\u20133.1)", "trips_after": 1835, "trips_before": 1835}, "type": "Feature"}, {"geometry": {"coordinates": [[[6.829396416872383, 46.94208952044194], [6.8422089682821206, 46.9485798429435], [6.847016350732255, 46.9533724024722], [6.867159053738224, 46.949336986065155], [6.8712690971134895, 46.94575929631263], [6.860156254409897, 46.940936013647516], [6.846525478749429, 46.938347482217736], [6.840167283755329, 46.932611243193435], [6.83256487124742, 46.93600744402629], [6.829623719042112, 46.94057949480297], [6.831658845533014, 46.94179571201645], [6.829396416872383, 46.94208952044194]]], "type": "Polygon"}, "id": "1", "properties": {"bike_share_after": 1.8, "bike_share_before": 2.22, "delta_fmt": "-0.4 pp", "delta_pp": -0.42, "municipality_id": 6408, "name": "Cortaillod", "share_after_ci": "1.8% (1.2\u20132.6)", "share_before_ci": "2.2% (1.6\u20133.1)", "trips_after": 1444, "trips_before": 1444}, "type": "Feature"}, {"geometry": {"coordinates": [[[6.821495115718153, 46.971273320628875], [6.80785537523751, 46.96336387787439], [6.804508036472598, 46.96419993145677], [6.8008833755966105, 46.96229721778124], [6.792231873118343, 46.964500010717934], [6.78410110684947, 46.96319439717953], [6.783479359790087, 46.96031228678231], [6.768208586711063, 46.957435173861974], [6.76240906225522, 46.95371286893247], [6.755593103956212, 46.9525029388544], [6.7518251586023394, 46.949241981476725], [6.742974423628699, 46.953056547833846], [6.739021638013455, 46.952942475545456], [6.735524467255911, 46.955151915666875], [6.740357635733635, 46.96030897720569], [6.769923845299318, 46.97264757317266], [6.778652663189423, 46.97456932785745], [6.762478828656047, 46.992969513521274], [6.769245021383404, 46.995429067046736], [6.774945795643407, 47.000094914084656], [6.777290478305871, 46.9986872132895], [6.782600268879632, 47.0031525117249], [6.784912769344262, 47.002221227925666], [6.784329046138095, 47.00372012363959], [6.7951881415998665, 47.013766565277756], [6.810241039311348, 47.008677865212455], [6.819441751449334, 47.001126932896916], [6.823856337244626, 47.000278185767264], [6.822491655591334, 46.998894553892995], [6.838590602216236, 46.99136104135311], [6.843805610315147, 46.991730099887036], [6.845068120219917, 46.98931690423942], [6.846620723578452, 46.98324407915276], [6.847614556144368, 46.97775304178942], [6.829729838347442, 46.97633689890082], [6.821495115718153, 46.971273320628875]]], "type": "Polygon"}, "id": "2", "properties": {"bike_share_after": 1.17, "bike_share_before": 2.92, "delta_fmt": "-1.8 pp", "delta_pp": -1.75, "municipality_id": 6413, "name": "Rochefort", "share_after_ci": "1.2% (0.5\u20133.0)", "share_before_ci": "2.9% (1.6\u20135.3)", "trips_after": 342, "trips_before": 342}, "type": "Feature"}, {"geometry": {"coordinates": [[[6.874445827022964, 46.95593083424561], [6.864765393355029, 46.96065021009888], [6.861289305189782, 46.9576822167432], [6.856978406426821, 46.960251041766654], [6.853710597302073, 46.958705150300766], [6.850817181231816, 46.9601745530077], [6.842711722366742, 46.95889122479329], [6.839535124828164, 46.9621579512783], [6.834764527840209, 46.95991998116091], [6.829355797530507, 46.966466941420514], [6.832051128945395, 46.967488757538], [6.821495115718153, 46.971273320628875], [6.829729838347442, 46.97633689890082], [6.847614556144368, 46.97775304178942], [6.846620723578452, 46.98324407915276], [6.8531904718830425, 46.98346679744298], [6.864068225994956, 46.977881864336354], [6.884933390367637, 46.98354391638881], [6.885211599872696, 46.98206103115101], [6.893449257097142, 46.98371076307958], [6.895646031045362, 46.97706466251564], [6.88752834250619, 46.975343697382804], [6.87591669713713, 46.96974599961637], [6.874445827022964, 46.95593083424561]]], "type": "Polygon"}, "id": "3", "properties": {"bike_share_after": 1.98, "bike_share_before": 2.32, "delta_fmt": "-0.3 pp", "delta_pp": -0.34, "municipality_id": 6416, "name": "Milvignes", "share_after_ci": "2.0% (1.5\u20132.6)", "share_before_ci": "2.3% (1.8\u20132.9)", "trips_after": 2925, "trips_before": 2925}, "type": "Feature"}, {"geometry": {"coordinates": [[[6.756682546648414, 46.86892257958825], [6.753722749897034, 46.87062302649371], [6.739918583394415, 46.872023657828194], [6.732556149492657, 46.86830813519383], [6.73948151830617, 46.87939740759035], [6.740163597340158, 46.884448131168746], [6.738010504195939, 46.88455188484433], [6.740081232041458, 46.89481058246049], [6.721029465198858, 46.90540626576876], [6.716741595063074, 46.90607191491931], [6.717449679871633, 46.91589060121344], [6.723456219389864, 46.931121901820916], [6.721116806260693, 46.93224967854684], [6.720867720407467, 46.93614319864626], [6.718245092164146, 46.93878039485535], [6.719408324240238, 46.94018203236419], [6.750889192300387, 46.944378771923716], [6.749685192903085, 46.939945720255594], [6.760697216216059, 46.94052430359184], [6.781215131700376, 46.94995448784036], [6.783476616095023, 46.94978756007609], [6.784425469982978, 46.945232279981994], [6.797621649501942, 46.93902818921275], [6.810070602259625, 46.940293727057956], [6.813999376528088, 46.943526648521676], [6.827117236825139, 46.94039519788021], [6.829396416872383, 46.94208952044194], [6.831658845533014, 46.94179571201645], [6.829623719042112, 46.94057949480297], [6.83256487124742, 46.93600744402629], [6.840167283755329, 46.932611243193435], [6.837606147957464, 46.92561731675015], [6.831355886505602, 46.926798658177944], [6.8261473273749775, 46.92297476230743], [6.806339137624064, 46.915913332398134], [6.78075019928721, 46.89363977590365], [6.770847114549458, 46.89011899951053], [6.765120552844775, 46.88428320883305], [6.756682546648414, 46.86892257958825]]], "type": "Polygon"}, "id": "4", "properties": {"bike_share_after": 1.42, "bike_share_before": 2.13, "delta_fmt": "-0.7 pp", "delta_pp": -0.71, "municipality_id": 6417, "name": "La Grande B\u00e9roche", "share_after_ci": "1.4% (1.0\u20132.0)", "share_before_ci": "2.1% (1.6\u20132.8)", "trips_after": 2530, "trips_before": 2530}, "type": "Feature"}, {"geometry": {"coordinates": [[[6.861437598036238, 47.16562258240647], [6.88871465472511, 47.131191502529575], [6.8862467253836, 47.12384865691632], [6.8810051556819465, 47.108351713020504], [6.870808080715478, 47.1021130085696], [6.866892902831746, 47.08511968415342], [6.846224649923167, 47.066601507487704], [6.839723699524388, 47.071083310862754], [6.828183389444872, 47.0843803102205], [6.814629675855822, 47.07783074999226], [6.811487828282606, 47.074017606690724], [6.796649854409491, 47.07065216630953], [6.797232452226265, 47.06927915337164], [6.793346239908125, 47.06838479169346], [6.7861878703719904, 47.06161578003282], [6.783927085029574, 47.06349189408032], [6.784951132852309, 47.07018123679492], [6.778396734050349, 47.07427249118263], [6.772365597496836, 47.07538898024082], [6.764364847055346, 47.08858322918061], [6.768369734037253, 47.09164711272374], [6.767787812189276, 47.09393749745111], [6.777296513349655, 47.09723103086234], [6.787747436217085, 47.10437907114984], [6.804057245927585, 47.10991258781315], [6.804123868702329, 47.11872822513027], [6.79234804296011, 47.127027973845514], [6.804992011323533, 47.13020701418502], [6.808631004765516, 47.1353835046139], [6.815083004002707, 47.13547901236721], [6.828586004265957, 47.1463510133568], [6.839611006465963, 47.150348504926995], [6.841661000420877, 47.154289007027835], [6.849975011182668, 47.15646000661512], [6.85891214580325, 47.16528890066874], [6.861437598036238, 47.16562258240647]]], "type": "Polygon"}, "id": "5", "properties": {"bike_share_after": 3.26, "bike_share_before": 4.28, "delta_fmt": "-1.0 pp", "delta_pp": -1.02, "municipality_id": 6421, "name": "La Chaux-de-Fonds", "share_after_ci": "3.3% (3.0\u20133.6)", "share_before_ci": "4.3% (3.9\u20134.7)", "trips_after": 11985, "trips_before": 11986}, "type": "Feature"}, {"geometry": {"coordinates": [[[6.79234804296011, 47.127027973845514], [6.804123868702329, 47.11872822513027], [6.804057245927585, 47.10991258781315], [6.787747436217085, 47.10437907114984], [6.777296513349655, 47.09723103086234], [6.767787812189276, 47.09393749745111], [6.768369734037253, 47.09164711272374], [6.764364847055346, 47.08858322918061], [6.7626578336563, 47.088177383947084], [6.75356144103426, 47.09092990553416], [6.739039748921927, 47.09048239360734], [6.743386007825305, 47.0923845073258], [6.746044008214023, 47.09645450427378], [6.739969014043826, 47.10864250511244], [6.744138676631551, 47.109610331504285], [6.765147006073185, 47.12033450919455], [6.775302999431157, 47.121059506601135], [6.79234804296011, 47.127027973845514]]], "type": "Polygon"}, "id": "6", "properties": {"bike_share_after": 1.82, "bike_share_before": 5.45, "delta_fmt": "-3.6 pp", "delta_pp": -3.64, "municipality_id": 6422, "name": "Les Planchettes", "share_after_ci": "1.8% (0.3\u20139.6)", "share_before_ci": "5.5% (1.9\u201314.9)", "trips_after": 55, "trips_before": 55}, "type": "Feature"}, {"geometry": {"coordinates": [[[6.7861878703719904, 47.06161578003282], [6.793346239908125, 47.06838479169346], [6.797232452226265, 47.06927915337164], [6.796649854409491, 47.07065216630953], [6.811487828282606, 47.074017606690724], [6.814629675855822, 47.07783074999226], [6.828183389444872, 47.0843803102205], [6.839723699524388, 47.071083310862754], [6.846224649923167, 47.066601507487704], [6.814702583633122, 47.029823339756334], [6.7951881415998665, 47.013766565277756], [6.780862502277366, 47.01830876291651], [6.752361574760432, 47.02843218406729], [6.751034649850376, 47.03136571420337], [6.770039331882969, 47.04028471034161], [6.774251188905588, 47.04655198596966], [6.7795473949092235, 47.04821073881333], [6.7861878703719904, 47.06161578003282]]], "type": "Polygon"}, "id": "7", "properties": {"bike_share_after": 1.17, "bike_share_before": 2.72, "delta_fmt": "-1.6 pp", "delta_pp": -1.56, "municipality_id": 6423, "name": "La Sagne", "share_after_ci": "1.2% (0.4\u20133.4)", "share_before_ci": "2.7% (1.3\u20135.5)", "trips_after": 257, "trips_before": 257}, "type": "Feature"}, {"geometry": {"coordinates": [[[6.591930512166481, 46.99078750635302], [6.6161902717930525, 46.98197256875743], [6.62161707466692, 46.98812845631568], [6.651242304478461, 47.00013829506244], [6.655289124487456, 46.99494864646863], [6.656437309517783, 46.986545655971256], [6.6666991792281305, 46.97501106987501], [6.6629496233875996, 46.972556903322996], [6.638500037018753, 46.958115403337075], [6.6363533458771125, 46.960049482654256], [6.6217310805570575, 46.9590913972264], [6.600240571226643, 46.95123559009692], [6.580418545148547, 46.95031492927818], [6.562501146145059, 46.94703056366605], [6.548322241565024, 46.94734385937919], [6.536911466978256, 46.943953008622216], [6.513870297620656, 46.950920670309976], [6.50330207219784, 46.95202218162256], [6.491528262721788, 46.960363374975536], [6.48602032387436, 46.967163457599675], [6.496698994283132, 46.97417862891789], [6.505964007381795, 46.96614051005891], [6.518606007116802, 46.97080600499701], [6.563492000299805, 46.979416014007], [6.591930512166481, 46.99078750635302]]], "type": "Polygon"}, "id": "8", "properties": {"bike_share_after": 0.0, "bike_share_before": 1.67, "delta_fmt": "-1.7 pp", "delta_pp": -1.67, "municipality_id": 6432, "name": "La Br\u00e9vine", "share_after_ci": "0.0% (-0.0\u20133.1)", "share_before_ci": "1.7% (0.5\u20135.9)", "trips_after": 120, "trips_before": 120}, "type": "Feature"}, {"geometry": {"coordinates": [[[6.7951881415998665, 47.013766565277756], [6.784329046138095, 47.00372012363959], [6.784912769344262, 47.002221227925666], [6.782600268879632, 47.0031525117249], [6.777290478305871, 46.9986872132895], [6.774945795643407, 47.000094914084656], [6.769245021383404, 46.995429067046736], [6.762478828656047, 46.992969513521274], [6.778652663189423, 46.97456932785745], [6.769923845299318, 46.97264757317266], [6.740357635733635, 46.96030897720569], [6.73364962436141, 46.95785702130334], [6.713704181236896, 46.96670986983288], [6.718596769530692, 46.97323554062893], [6.718123051062761, 46.97719058336884], [6.728795702300537, 46.98211487146727], [6.734634502153816, 46.98790805588559], [6.738581410990529, 46.98766240840009], [6.744520698595433, 46.99597441432018], [6.753926471383721, 47.00070870723505], [6.754946145689484, 47.00323352373915], [6.760451388738933, 47.00461559192653], [6.762895175466605, 47.00894784533206], [6.780862502277366, 47.01830876291651], [6.7951881415998665, 47.013766565277756]]], "type": "Polygon"}, "id": "9", "properties": {"bike_share_after": 2.2, "bike_share_before": 2.2, "delta_fmt": "+0.0 pp", "delta_pp": 0.0, "municipality_id": 6433, "name": "Brot-Plamboz", "share_after_ci": "2.2% (0.6\u20137.7)", "share_before_ci": "2.2% (0.6\u20137.7)", "trips_after": 91, "trips_before": 91}, "type": "Feature"}, {"geometry": {"coordinates": [[[6.651242304478461, 47.00013829506244], [6.62161707466692, 46.98812845631568], [6.6161902717930525, 46.98197256875743], [6.591930512166481, 46.99078750635302], [6.596142005957611, 46.99252701208122], [6.616914006642266, 46.991626513574495], [6.633710505981365, 46.99840950584038], [6.643747002433112, 47.00656150658228], [6.658475008682551, 47.02634051065329], [6.6779390010148, 47.03522901325524], [6.69895850482469, 47.03880301338212], [6.7114056151578545, 47.03152569647472], [6.729702760465566, 47.025820400632476], [6.706868894397229, 47.0217367485219], [6.6957891590734375, 47.01634008798782], [6.6970681968462955, 47.01420745862877], [6.651242304478461, 47.00013829506244]]], "type": "Polygon"}, "id": "10", "properties": {"bike_share_after": 0.82, "bike_share_before": 0.82, "delta_fmt": "+0.0 pp", "delta_pp": 0.0, "municipality_id": 6434, "name": "Le Cerneux-P\u00e9quignot", "share_after_ci": "0.8% (0.1\u20134.5)", "share_before_ci": "0.8% (0.1\u20134.5)", "trips_after": 122, "trips_before": 122}, "type": "Feature"}, {"geometry": {"coordinates": [[[6.6666991792281305, 46.97501106987501], [6.656437309517783, 46.986545655971256], [6.655289124487456, 46.99494864646863], [6.651242304478461, 47.00013829506244], [6.6970681968462955, 47.01420745862877], [6.6957891590734375, 47.01634008798782], [6.706868894397229, 47.0217367485219], [6.729702760465566, 47.025820400632476], [6.7114056151578545, 47.03152569647472], [6.731601368007056, 47.031472260021786], [6.745457791173008, 47.02312829058204], [6.734181103383297, 47.01739234906194], [6.725072156925439, 47.0100316392007], [6.719136864120189, 47.00152975890598], [6.711369995760095, 46.99540871991295], [6.6968286155446615, 46.98877565311901], [6.67927815873795, 46.984180757548145], [6.6666991792281305, 46.97501106987501]]], "type": "Polygon"}, "id": "11", "properties": {"bike_share_after": 0.0, "bike_share_before": 3.88, "delta_fmt": "-3.9 pp", "delta_pp": -3.88, "municipality_id": 6435, "name": "La Chaux-du-Milieu", "share_after_ci": "0.0% (0.0\u20132.9)", "share_before_ci": "3.9% (1.7\u20138.8)", "trips_after": 129, "trips_before": 129}, "type": "Feature"}, {"geometry": {"coordinates": [[[6.764364847055346, 47.08858322918061], [6.772365597496836, 47.07538898024082], [6.778396734050349, 47.07427249118263], [6.784951132852309, 47.07018123679492], [6.783927085029574, 47.06349189408032], [6.7861878703719904, 47.06161578003282], [6.7795473949092235, 47.04821073881333], [6.774251188905588, 47.04655198596966], [6.770039331882969, 47.04028471034161], [6.751034649850376, 47.03136571420337], [6.752361574760432, 47.02843218406729], [6.745457791173008, 47.02312829058204], [6.731601368007056, 47.031472260021786], [6.7114056151578545, 47.03152569647472], [6.69895850482469, 47.03880301338212], [6.719744011207545, 47.05232251278784], [6.712492504564488, 47.05345851412367], [6.708872008368767, 47.05799850629709], [6.70096900005209, 47.058887510456906], [6.691792005223398, 47.06641001350936], [6.705781002462437, 47.07386800926144], [6.707525005021069, 47.079155006350504], [6.7027860051150405, 47.08150101423229], [6.715808012310009, 47.088478004854394], [6.725930998163062, 47.09179300682521], [6.731325009964105, 47.0896110066283], [6.739039748921927, 47.09048239360734], [6.75356144103426, 47.09092990553416], [6.7626578336563, 47.088177383947084], [6.764364847055346, 47.08858322918061]]], "type": "Polygon"}, "id": "12", "properties": {"bike_share_after": 1.11, "bike_share_before": 1.76, "delta_fmt": "-0.6 pp", "delta_pp": -0.64, "municipality_id": 6436, "name": "Le Locle", "share_after_ci": "1.1% (0.8\u20131.5)", "share_before_ci": "1.8% (1.4\u20132.3)", "trips_after": 3413, "trips_before": 3413}, "type": "Feature"}, {"geometry": {"coordinates": [[[6.752361574760432, 47.02843218406729], [6.780862502277366, 47.01830876291651], [6.762895175466605, 47.00894784533206], [6.760451388738933, 47.00461559192653], [6.754946145689484, 47.00323352373915], [6.753926471383721, 47.00070870723505], [6.744520698595433, 46.99597441432018], [6.738581410990529, 46.98766240840009], [6.734634502153816, 46.98790805588559], [6.728795702300537, 46.98211487146727], [6.718123051062761, 46.97719058336884], [6.718596769530692, 46.97323554062893], [6.713704181236896, 46.96670986983288], [6.691601042383199, 46.97713741359936], [6.686117464172594, 46.977344355613816], [6.669064393773416, 46.970466250468114], [6.663873356767869, 46.97047618883381], [6.6629496233875996, 46.972556903322996], [6.6666991792281305, 46.97501106987501], [6.67927815873795, 46.984180757548145], [6.6968286155446615, 46.98877565311901], [6.711369995760095, 46.99540871991295], [6.719136864120189, 47.00152975890598], [6.725072156925439, 47.0100316392007], [6.734181103383297, 47.01739234906194], [6.745457791173008, 47.02312829058204], [6.752361574760432, 47.02843218406729]]], "type": "Polygon"}, "id": "13", "properties": {"bike_share_after": 1.17, "bike_share_before": 1.17, "delta_fmt": "+0.0 pp", "delta_pp": 0.0, "municipality_id": 6437, "name": "Les Ponts-de-Martel", "share_after_ci": "1.2% (0.5\u20133.0)", "share_before_ci": "1.2% (0.5\u20133.0)", "trips_after": 341, "trips_before": 341}, "type": "Feature"}, {"geometry": {"coordinates": [[[7.03712970011063, 47.034588716270186], [7.033370034199598, 47.03069854858359], [7.033290155385147, 47.023879931433264], [7.0281669477601145, 47.02298013476353], [7.0291103544479885, 47.02689641540811], [7.026237771199781, 47.03093391996854], [7.021082196148511, 47.02905322009625], [7.016985017600443, 47.02311936718223], [7.010161730545548, 47.02102512057701], [7.000997698976808, 47.02376094838454], [6.998412369469562, 47.026224706463864], [7.004555206081877, 47.03924620100278], [7.013325404268895, 47.04332695096168], [7.018646134760396, 47.04442601909202], [7.024586267801087, 47.04203696811707], [7.0285154046177425, 47.04272575342975], [7.03704041085814, 47.037718713558384], [7.03712970011063, 47.034588716270186]]], "type": "Polygon"}, "id": "14", "properties": {"bike_share_after": 1.33, "bike_share_before": 1.33, "delta_fmt": "+0.0 pp", "delta_pp": 0.0, "municipality_id": 6451, "name": "Cornaux", "share_after_ci": "1.3% (0.6\u20132.9)", "share_before_ci": "1.3% (0.6\u20132.9)", "trips_after": 451, "trips_before": 451}, "type": "Feature"}, {"geometry": {"coordinates": [[[7.053577986848349, 47.04339752455419], [7.03712970011063, 47.034588716270186], [7.03704041085814, 47.037718713558384], [7.0285154046177425, 47.04272575342975], [7.024586267801087, 47.04203696811707], [7.018646134760396, 47.04442601909202], [7.013325404268895, 47.04332695096168], [7.003803020373575, 47.04275145660703], [6.995132829701808, 47.04574955386325], [6.991269659853508, 47.05135648891562], [6.991925580114655, 47.05161091458479], [7.000539102136613, 47.060486419394756], [7.005908788169757, 47.05896867638301], [7.005559603630271, 47.05332741057929], [7.012631739694914, 47.05111416229863], [7.022512506969185, 47.05657457135785], [7.020175955813431, 47.0624938323564], [7.029529633183584, 47.06839244542596], [7.050181158480245, 47.05813802470702], [7.050856432020954, 47.05577460357655], [7.047860514393945, 47.05508978009131], [7.0524309182078415, 47.05099453189368], [7.049473549852351, 47.05047179114774], [7.053577986848349, 47.04339752455419]]], "type": "Polygon"}, "id": "15", "properties": {"bike_share_after": 2.5, "bike_share_before": 3.03, "delta_fmt": "-0.5 pp", "delta_pp": -0.53, "municipality_id": 6452, "name": "Cressier (NE)", "share_after_ci": "2.5% (1.5\u20134.1)", "share_before_ci": "3.0% (1.9\u20134.8)", "trips_after": 561, "trips_before": 561}, "type": "Feature"}, {"geometry": {"coordinates": [[[7.029529633183584, 47.06839244542596], [7.020175955813431, 47.0624938323564], [7.022512506969185, 47.05657457135785], [7.012631739694914, 47.05111416229863], [7.005559603630271, 47.05332741057929], [7.005908788169757, 47.05896867638301], [7.000539102136613, 47.060486419394756], [6.991925580114655, 47.05161091458479], [6.986952316389451, 47.063887751308684], [6.998852349432458, 47.07511499700833], [7.013100051418885, 47.0947960686229], [7.01799845813735, 47.09497607182367], [7.036299862166169, 47.08368107596128], [7.028125513540599, 47.07465699360388], [7.025206922390262, 47.07408879730525], [7.0252704243854875, 47.07098572224336], [7.029529633183584, 47.06839244542596]]], "type": "Polygon"}, "id": "16", "properties": {"bike_share_after": 0.0, "bike_share_before": 0.0, "delta_fmt": "+0.0 pp", "delta_pp": 0.0, "municipality_id": 6453, "name": "Enges", "share_after_ci": "0.0% (0.0\u20134.3)", "share_before_ci": "0.0% (0.0\u20134.3)", "trips_after": 86, "trips_before": 86}, "type": "Feature"}, {"geometry": {"coordinates": [[[6.981183891101321, 47.008805353313434], [6.9765099371358925, 47.00792302297887], [6.970617444003578, 47.003545367868135], [6.9632310465434255, 47.017961257618595], [6.956710320226675, 47.023466040445314], [6.964299147057008, 47.028040332519915], [6.978319413125666, 47.019237314307944], [6.981183891101321, 47.008805353313434]]], "type": "Polygon"}, "id": "17", "properties": {"bike_share_after": 1.82, "bike_share_before": 1.82, "delta_fmt": "+0.0 pp", "delta_pp": 0.0, "municipality_id": 6454, "name": "Hauterive (NE)", "share_after_ci": "1.8% (1.1\u20133.0)", "share_before_ci": "1.8% (1.1\u20133.0)", "trips_after": 826, "trips_before": 826}, "type": "Feature"}, {"geometry": {"coordinates": [[[7.077105706037732, 47.05123706821085], [7.0658453602009486, 47.04481440721539], [7.053577986848349, 47.04339752455419], [7.049473549852351, 47.05047179114774], [7.0524309182078415, 47.05099453189368], [7.047860514393945, 47.05508978009131], [7.050856432020954, 47.05577460357655], [7.050181158480245, 47.05813802470702], [7.029529633183584, 47.06839244542596], [7.0252704243854875, 47.07098572224336], [7.025206922390262, 47.07408879730525], [7.028125513540599, 47.07465699360388], [7.036299862166169, 47.08368107596128], [7.056660370463269, 47.072417036139576], [7.070469188041779, 47.07848896888409], [7.077043515184461, 47.07599131139487], [7.080578595817676, 47.07307903298828], [7.080355092017733, 47.06714159489029], [7.0885083572843595, 47.058883474793994], [7.081860634591193, 47.058475599816], [7.074382786394929, 47.054898429932706], [7.0740027338315405, 47.05272940211539], [7.077105706037732, 47.05123706821085]]], "type": "Polygon"}, "id": "18", "properties": {"bike_share_after": 2.26, "bike_share_before": 2.66, "delta_fmt": "-0.4 pp", "delta_pp": -0.39, "municipality_id": 6455, "name": "Le Landeron", "share_after_ci": "2.3% (1.5\u20133.4)", "share_before_ci": "2.7% (1.8\u20133.8)", "trips_after": 1016, "trips_before": 1016}, "type": "Feature"}, {"geometry": {"coordinates": [[[7.087079098959799, 47.081626483919294], [7.077043515184461, 47.07599131139487], [7.070469188041779, 47.07848896888409], [7.056660370463269, 47.072417036139576], [7.036299862166169, 47.08368107596128], [7.01799845813735, 47.09497607182367], [7.013100051418885, 47.0947960686229], [7.0234358708583144, 47.11223937405571], [7.0287319246400015, 47.103740165060316], [7.0406149102973234, 47.109008169264605], [7.057216069206759, 47.09970084646776], [7.075720725778424, 47.09627091818702], [7.084099467231419, 47.08812069958493], [7.087079098959799, 47.081626483919294]]], "type": "Polygon"}, "id": "19", "properties": {"bike_share_after": 5.03, "bike_share_before": 5.03, "delta_fmt": "+0.0 pp", "delta_pp": 0.0, "municipality_id": 6456, "name": "Ligni\u00e8res", "share_after_ci": "5.0% (2.7\u20139.3)", "share_before_ci": "5.0% (2.7\u20139.3)", "trips_after": 179, "trips_before": 179}, "type": "Feature"}, {"geometry": {"coordinates": [[[6.846620723578452, 46.98324407915276], [6.845068120219917, 46.98931690423942], [6.854431953514888, 46.99015670008775], [6.852860209178257, 46.993234069675935], [6.855254690680917, 46.99548614747591], [6.866936565144016, 46.99852257729341], [6.8746454975580935, 47.00312146849273], [6.88087983645892, 47.00549081119906], [6.879046939764241, 47.00597660370948], [6.883584083168215, 47.01227742368636], [6.882796664755588, 47.01591669519165], [6.898710554697528, 47.021174162201206], [6.9061101437337244, 47.01912193185098], [6.910514247839107, 47.03133990200426], [6.913683463877699, 47.027459541270396], [6.9096580170654525, 47.02213380827011], [6.9164512634521556, 47.01748747351555], [6.9129789973507725, 47.00944779483415], [6.950049330819801, 47.02925695808833], [6.964338692227858, 47.03303971504259], [6.973727689283887, 47.041840731219146], [6.986952316389451, 47.063887751308684], [6.991925580114655, 47.05161091458479], [6.991269659853508, 47.05135648891562], [6.979586850009748, 47.0432145898264], [6.964299147057008, 47.028040332519915], [6.956710320226675, 47.023466040445314], [6.9632310465434255, 47.017961257618595], [6.970617444003578, 47.003545367868135], [6.959991188830923, 47.00079382166201], [6.954912138560482, 46.995384289866905], [6.949114110182156, 46.9953956009222], [6.945552810021152, 46.99236688385328], [6.93529452723114, 46.991395680889205], [6.930761118374963, 46.98840719102558], [6.926155470012198, 46.98889937726502], [6.90816861434376, 46.97864365227478], [6.895646031045362, 46.97706466251564], [6.893449257097142, 46.98371076307958], [6.885211599872696, 46.98206103115101], [6.884933390367637, 46.98354391638881], [6.864068225994956, 46.977881864336354], [6.8531904718830425, 46.98346679744298], [6.846620723578452, 46.98324407915276]]], "type": "Polygon"}, "id": "20", "properties": {"bike_share_after": 2.13, "bike_share_before": 3.01, "delta_fmt": "-0.9 pp", "delta_pp": -0.88, "municipality_id": 6458, "name": "Neuch\u00e2tel", "share_after_ci": "2.1% (1.9\u20132.4)", "share_before_ci": "3.0% (2.7\u20133.3)", "trips_after": 13490, "trips_before": 13492}, "type": "Feature"}, {"geometry": {"coordinates": [[[7.013325404268895, 47.04332695096168], [7.004555206081877, 47.03924620100278], [6.998412369469562, 47.026224706463864], [7.000997698976808, 47.02376094838454], [7.010161730545548, 47.02102512057701], [7.011868355554312, 47.01814404413652], [7.005476663726598, 47.01482777561624], [7.003545202953201, 47.01621470144628], [6.99966398354877, 47.01476963508393], [6.996130303604524, 47.01585343492697], [6.993559280689812, 47.0087102548516], [6.981183891101321, 47.008805353313434], [6.978319413125666, 47.019237314307944], [6.964299147057008, 47.028040332519915], [6.979586850009748, 47.0432145898264], [6.991269659853508, 47.05135648891562], [6.995132829701808, 47.04574955386325], [7.003803020373575, 47.04275145660703], [7.013325404268895, 47.04332695096168]]], "type": "Polygon"}, "id": "21", "properties": {"bike_share_after": 1.56, "bike_share_before": 2.23, "delta_fmt": "-0.7 pp", "delta_pp": -0.67, "municipality_id": 6459, "name": "Saint-Blaise", "share_after_ci": "1.6% (0.9\u20132.6)", "share_before_ci": "2.2% (1.4\u20133.4)", "trips_after": 896, "trips_before": 896}, "type": "Feature"}, {"geometry": {"coordinates": [[[7.033290155385147, 47.023879931433264], [7.033816412789883, 47.020391668148676], [7.031534064214889, 47.01264770924078], [7.025581569816705, 47.005750546474445], [7.021201272365968, 47.00199611775801], [7.019152446068728, 47.005046992636636], [7.005968894735696, 47.00274906746971], [6.9967441055028505, 47.00523245772098], [6.993559280689812, 47.0087102548516], [6.996130303604524, 47.01585343492697], [6.99966398354877, 47.01476963508393], [7.003545202953201, 47.01621470144628], [7.005476663726598, 47.01482777561624], [7.011868355554312, 47.01814404413652], [7.010161730545548, 47.02102512057701], [7.016985017600443, 47.02311936718223], [7.021082196148511, 47.02905322009625], [7.026237771199781, 47.03093391996854], [7.0291103544479885, 47.02689641540811], [7.0281669477601145, 47.02298013476353], [7.033290155385147, 47.023879931433264]]], "type": "Polygon"}, "id": "22", "properties": {"bike_share_after": 2.0, "bike_share_before": 2.8, "delta_fmt": "-0.8 pp", "delta_pp": -0.8, "municipality_id": 6461, "name": "La T\u00e8ne", "share_after_ci": "2.0% (1.4\u20132.8)", "share_before_ci": "2.8% (2.1\u20133.7)", "trips_after": 1747, "trips_before": 1747}, "type": "Feature"}, {"geometry": {"coordinates": [[[6.866892902831746, 47.08511968415342], [6.918124800061989, 47.105072156827504], [6.929751963871421, 47.11258128998127], [6.936389665094471, 47.10869771005555], [6.9393054155619796, 47.10967292210067], [6.9476344993311665, 47.11229048753465], [6.98413147516024, 47.11697452360077], [6.996515041762577, 47.11891191621545], [7.0077392309666955, 47.12418975524965], [7.025609875937593, 47.1241655994279], [7.030067205860122, 47.12723087385161], [7.0378085221853945, 47.12657459221581], [7.0402376707237355, 47.12425336497175], [7.0234358708583144, 47.11223937405571], [7.013100051418885, 47.0947960686229], [6.998852349432458, 47.07511499700833], [6.986952316389451, 47.063887751308684], [6.973727689283887, 47.041840731219146], [6.964338692227858, 47.03303971504259], [6.950049330819801, 47.02925695808833], [6.9129789973507725, 47.00944779483415], [6.9164512634521556, 47.01748747351555], [6.9096580170654525, 47.02213380827011], [6.913683463877699, 47.027459541270396], [6.910514247839107, 47.03133990200426], [6.9061101437337244, 47.01912193185098], [6.898710554697528, 47.021174162201206], [6.882796664755588, 47.01591669519165], [6.883584083168215, 47.01227742368636], [6.879046939764241, 47.00597660370948], [6.88087983645892, 47.00549081119906], [6.8746454975580935, 47.00312146849273], [6.866936565144016, 46.99852257729341], [6.855254690680917, 46.99548614747591], [6.852860209178257, 46.993234069675935], [6.854431953514888, 46.99015670008775], [6.845068120219917, 46.98931690423942], [6.843805610315147, 46.991730099887036], [6.838590602216236, 46.99136104135311], [6.822491655591334, 46.998894553892995], [6.823856337244626, 47.000278185767264], [6.819441751449334, 47.001126932896916], [6.810241039311348, 47.008677865212455], [6.7951881415998665, 47.013766565277756], [6.814702583633122, 47.029823339756334], [6.846224649923167, 47.066601507487704], [6.866892902831746, 47.08511968415342]]], "type": "Polygon"}, "id": "23", "properties": {"bike_share_after": 1.49, "bike_share_before": 2.22, "delta_fmt": "-0.7 pp", "delta_pp": -0.73, "municipality_id": 6487, "name": "Val-de-Ruz", "share_after_ci": "1.5% (1.2\u20131.8)", "share_before_ci": "2.2% (1.9\u20132.6)", "trips_after": 5587, "trips_before": 5589}, "type": "Feature"}, {"geometry": {"coordinates": [[[6.527523831119594, 46.85865188081553], [6.482127461398262, 46.846531848881604], [6.466475784373374, 46.84778501698491], [6.465372420830167, 46.85078927972228], [6.460011005824162, 46.851551515218205], [6.4628040134353455, 46.87554151077157], [6.496386768246234, 46.8820225077857], [6.508274779996609, 46.86984052481694], [6.527523831119594, 46.85865188081553]]], "type": "Polygon"}, "id": "24", "properties": {"bike_share_after": 0.0, "bike_share_before": 0.0, "delta_fmt": "+0.0 pp", "delta_pp": 0.0, "municipality_id": 6504, "name": "La C\u00f4te-aux-F\u00e9es", "share_after_ci": "0.0% (0.0\u201314.9)", "share_before_ci": "0.0% (0.0\u201314.9)", "trips_after": 22, "trips_before": 22}, "type": "Feature"}, {"geometry": {"coordinates": [[[6.496386768246234, 46.8820225077857], [6.4628040134353455, 46.87554151077157], [6.464458014637677, 46.89041501203474], [6.457800003137895, 46.90098200677556], [6.435789005185593, 46.921650007093994], [6.4327499980916, 46.92845550899727], [6.444752239783518, 46.93341065760198], [6.45948100575222, 46.94307351323831], [6.471641989386918, 46.95561812339387], [6.478680986125849, 46.95167962548646], [6.479988335206499, 46.95275932945601], [6.486113098594724, 46.95084580713358], [6.490597327029283, 46.94638189633015], [6.487501534212694, 46.94274919624208], [6.49131347626364, 46.9411777332834], [6.489485640951533, 46.93865103692115], [6.49602956031065, 46.93077728319187], [6.501243897825522, 46.93324403832843], [6.503573617203275, 46.924900228174856], [6.500026850757151, 46.92254665482533], [6.502279285062525, 46.90676470367629], [6.507586674080494, 46.906511202250535], [6.509262124538235, 46.902233807645764], [6.511809823442799, 46.9029111986218], [6.513915695163414, 46.89876316976452], [6.505702963693129, 46.897077150103556], [6.505642702058041, 46.89374817774309], [6.496386768246234, 46.8820225077857]]], "type": "Polygon"}, "id": "25", "properties": {"bike_share_after": 9.09, "bike_share_before": 9.09, "delta_fmt": "+0.0 pp", "delta_pp": 0.0, "municipality_id": 6511, "name": "Les Verri\u00e8res", "share_after_ci": "9.1% (2.5\u201327.8)", "share_before_ci": "9.1% (2.5\u201327.8)", "trips_after": 22, "trips_before": 22}, "type": "Feature"}, {"geometry": {"coordinates": [[[6.562748227826432, 46.87559686120277], [6.537770609036716, 46.866991421185574], [6.527523831119594, 46.85865188081553], [6.508274779996609, 46.86984052481694], [6.496386768246234, 46.8820225077857], [6.505642702058041, 46.89374817774309], [6.505702963693129, 46.897077150103556], [6.513915695163414, 46.89876316976452], [6.511809823442799, 46.9029111986218], [6.509262124538235, 46.902233807645764], [6.507586674080494, 46.906511202250535], [6.502279285062525, 46.90676470367629], [6.500026850757151, 46.92254665482533], [6.503573617203275, 46.924900228174856], [6.501243897825522, 46.93324403832843], [6.49602956031065, 46.93077728319187], [6.489485640951533, 46.93865103692115], [6.49131347626364, 46.9411777332834], [6.487501534212694, 46.94274919624208], [6.490597327029283, 46.94638189633015], [6.486113098594724, 46.95084580713358], [6.479988335206499, 46.95275932945601], [6.478680986125849, 46.95167962548646], [6.471641989386918, 46.95561812339387], [6.48602032387436, 46.967163457599675], [6.491528262721788, 46.960363374975536], [6.50330207219784, 46.95202218162256], [6.513870297620656, 46.950920670309976], [6.536911466978256, 46.943953008622216], [6.548322241565024, 46.94734385937919], [6.562501146145059, 46.94703056366605], [6.580418545148547, 46.95031492927818], [6.600240571226643, 46.95123559009692], [6.6217310805570575, 46.9590913972264], [6.6363533458771125, 46.960049482654256], [6.638500037018753, 46.958115403337075], [6.6629496233875996, 46.972556903322996], [6.663873356767869, 46.97047618883381], [6.669064393773416, 46.970466250468114], [6.686117464172594, 46.977344355613816], [6.691601042383199, 46.97713741359936], [6.713704181236896, 46.96670986983288], [6.73364962436141, 46.95785702130334], [6.740357635733635, 46.96030897720569], [6.735524467255911, 46.955151915666875], [6.739021638013455, 46.952942475545456], [6.750889192300387, 46.944378771923716], [6.719408324240238, 46.94018203236419], [6.718245092164146, 46.93878039485535], [6.720867720407467, 46.93614319864626], [6.668418371598838, 46.92031135186719], [6.647200145531669, 46.91061297052701], [6.645519320928303, 46.90621141658381], [6.6302373405870085, 46.89163019136314], [6.627079629305859, 46.888711171313126], [6.614636894921948, 46.88893694257849], [6.606364442258396, 46.886771958236515], [6.5977680399651595, 46.8835514782307], [6.587262127240887, 46.884157333511915], [6.562748227826432, 46.87559686120277]]], "type": "Polygon"}, "id": "26", "properties": {"bike_share_after": 1.73, "bike_share_before": 2.44, "delta_fmt": "-0.7 pp", "delta_pp": -0.71, "municipality_id": 6512, "name": "Val-de-Travers", "share_after_ci": "1.7% (1.3\u20132.3)", "share_before_ci": "2.4% (1.9\u20133.1)", "trips_after": 2544, "trips_before": 2544}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_1222a36e5ce107c87c565c06b6e60feb.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["name", "trips_before", "trips_after", "share_before_ci", "share_after_ci", "delta_fmt"];
+    let aliases = ["Municipality", "Trips before", "Trips after", "Bike share before (95% CI)", "Bike share after (95% CI)", "Change"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i].toLocaleString()}</th>
+            
+            <td>${handleObject(layer.feature.properties[v]).toLocaleString()}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": false,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_1222a36e5ce107c87c565c06b6e60feb.addTo(map_4a6a2a5ad52e2b1f6e1cb061794f1509);
+        
+    
+            var marker_9b2ccbffa196f889de68a61dad36bd7b = L.marker(
+                [46.954821851589045, 6.819118191666933],
+                {
+}
+            ).addTo(map_4a6a2a5ad52e2b1f6e1cb061794f1509);
+        
+    
+            var div_icon_cdad25690e5f60cb95c310767d820938 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:9px;font-weight:600;color:#222;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 2px #fff;white-space:nowrap;\"\u003eBoudry\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_9b2ccbffa196f889de68a61dad36bd7b.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_9b2ccbffa196f889de68a61dad36bd7b.setIcon(div_icon_cdad25690e5f60cb95c310767d820938);
+            
+    
+            var marker_44f31218bbc4410241f029c217649c47 = L.marker(
+                [46.943924408377285, 6.850030093148041],
+                {
+}
+            ).addTo(map_4a6a2a5ad52e2b1f6e1cb061794f1509);
+        
+    
+            var div_icon_2aa5b264f6b70ce128b9d6ef1a5966fa = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:9px;font-weight:600;color:#222;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 2px #fff;white-space:nowrap;\"\u003eCortaillod\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_44f31218bbc4410241f029c217649c47.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_44f31218bbc4410241f029c217649c47.setIcon(div_icon_2aa5b264f6b70ce128b9d6ef1a5966fa);
+            
+    
+            var marker_e605841adeb84e5aa4bf8938a45d0dec = L.marker(
+                [46.98049856047109, 6.81027924229833],
+                {
+}
+            ).addTo(map_4a6a2a5ad52e2b1f6e1cb061794f1509);
+        
+    
+            var div_icon_5a0ef11699c4cce611533508831b6c94 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:9px;font-weight:600;color:#222;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 2px #fff;white-space:nowrap;\"\u003eRochefort\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_e605841adeb84e5aa4bf8938a45d0dec.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_e605841adeb84e5aa4bf8938a45d0dec.setIcon(div_icon_5a0ef11699c4cce611533508831b6c94);
+            
+    
+            var marker_f99aa86e2a1a3720ed169cd38e33c60d = L.marker(
+                [46.97050966012262, 6.850562972200013],
+                {
+}
+            ).addTo(map_4a6a2a5ad52e2b1f6e1cb061794f1509);
+        
+    
+            var div_icon_bda2f2072c7c604bcb0c5f20e13c1294 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:9px;font-weight:600;color:#222;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 2px #fff;white-space:nowrap;\"\u003eMilvignes\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_f99aa86e2a1a3720ed169cd38e33c60d.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_f99aa86e2a1a3720ed169cd38e33c60d.setIcon(div_icon_bda2f2072c7c604bcb0c5f20e13c1294);
+            
+    
+            var marker_e438fe70b0ec91e1a775fc5a57a349b3 = L.marker(
+                [46.91098125806637, 6.758884284848806],
+                {
+}
+            ).addTo(map_4a6a2a5ad52e2b1f6e1cb061794f1509);
+        
+    
+            var div_icon_e30058637614a554d44e3383c225f863 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:9px;font-weight:600;color:#222;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 2px #fff;white-space:nowrap;\"\u003eLa Grande B\u00e9roche\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_e438fe70b0ec91e1a775fc5a57a349b3.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_e438fe70b0ec91e1a775fc5a57a349b3.setIcon(div_icon_e30058637614a554d44e3383c225f863);
+            
+    
+            var marker_1e47a1921f06616e3992bed17bdf735f = L.marker(
+                [47.114320406471705, 6.843557259480182],
+                {
+}
+            ).addTo(map_4a6a2a5ad52e2b1f6e1cb061794f1509);
+        
+    
+            var div_icon_704da719a2ec9c6856c7543e2d17e58c = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:9px;font-weight:600;color:#222;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 2px #fff;white-space:nowrap;\"\u003eLa Chaux-de-Fonds\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_1e47a1921f06616e3992bed17bdf735f.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_1e47a1921f06616e3992bed17bdf735f.setIcon(div_icon_704da719a2ec9c6856c7543e2d17e58c);
+            
+    
+            var marker_9cdbf077df69e9b1f9bc701537398c81 = L.marker(
+                [47.106510788131146, 6.767531065724327],
+                {
+}
+            ).addTo(map_4a6a2a5ad52e2b1f6e1cb061794f1509);
+        
+    
+            var div_icon_68fc9dc207c7301d3aefc753dce312a6 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:9px;font-weight:600;color:#222;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 2px #fff;white-space:nowrap;\"\u003eLes Planchettes\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_9cdbf077df69e9b1f9bc701537398c81.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_9cdbf077df69e9b1f9bc701537398c81.setIcon(div_icon_68fc9dc207c7301d3aefc753dce312a6);
+            
+    
+            var marker_97d9ed0516b961ce5bd007df4114c469 = L.marker(
+                [47.054913259423074, 6.809537222226989],
+                {
+}
+            ).addTo(map_4a6a2a5ad52e2b1f6e1cb061794f1509);
+        
+    
+            var div_icon_a596c8f1a729c11bf61d4bb5da90ca53 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:9px;font-weight:600;color:#222;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 2px #fff;white-space:nowrap;\"\u003eLa Sagne\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_97d9ed0516b961ce5bd007df4114c469.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_97d9ed0516b961ce5bd007df4114c469.setIcon(div_icon_a596c8f1a729c11bf61d4bb5da90ca53);
+            
+    
+            var marker_518a756ae1ff43f939438a5a3912a41b = L.marker(
+                [46.971681454160006, 6.592318704435318],
+                {
+}
+            ).addTo(map_4a6a2a5ad52e2b1f6e1cb061794f1509);
+        
+    
+            var div_icon_838d8cdaf8ee0fc842fd136d52b91707 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:9px;font-weight:600;color:#222;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 2px #fff;white-space:nowrap;\"\u003eLa Br\u00e9vine\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_518a756ae1ff43f939438a5a3912a41b.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_518a756ae1ff43f939438a5a3912a41b.setIcon(div_icon_838d8cdaf8ee0fc842fd136d52b91707);
+            
+    
+            var marker_209177184e0eb37c5712f278d3a7e666 = L.marker(
+                [46.99043878470343, 6.752634300497954],
+                {
+}
+            ).addTo(map_4a6a2a5ad52e2b1f6e1cb061794f1509);
+        
+    
+            var div_icon_4b42e2add9bb1ae74311ca1096b75e8b = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:9px;font-weight:600;color:#222;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 2px #fff;white-space:nowrap;\"\u003eBrot-Plamboz\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_209177184e0eb37c5712f278d3a7e666.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_209177184e0eb37c5712f278d3a7e666.setIcon(div_icon_4b42e2add9bb1ae74311ca1096b75e8b);
+            
+    
+            var marker_619f2dc5481f57c5fbf782449a549ce7 = L.marker(
+                [47.010384482605524, 6.665604874397536],
+                {
+}
+            ).addTo(map_4a6a2a5ad52e2b1f6e1cb061794f1509);
+        
+    
+            var div_icon_fca4ba45168e931a0f8b50312d11b2b1 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:9px;font-weight:600;color:#222;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 2px #fff;white-space:nowrap;\"\u003eLe Cerneux-P\u00e9quignot\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_619f2dc5481f57c5fbf782449a549ce7.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_619f2dc5481f57c5fbf782449a549ce7.setIcon(div_icon_fca4ba45168e931a0f8b50312d11b2b1);
+            
+    
+            var marker_88f999bb77a6d14abe6b910eae0a7bbe = L.marker(
+                [47.00578069905334, 6.695862589102079],
+                {
+}
+            ).addTo(map_4a6a2a5ad52e2b1f6e1cb061794f1509);
+        
+    
+            var div_icon_a28c02b09063bb609ec0c4cbe72cc421 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:9px;font-weight:600;color:#222;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 2px #fff;white-space:nowrap;\"\u003eLa Chaux-du-Milieu\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_88f999bb77a6d14abe6b910eae0a7bbe.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_88f999bb77a6d14abe6b910eae0a7bbe.setIcon(div_icon_a28c02b09063bb609ec0c4cbe72cc421);
+            
+    
+            var marker_d1dcb8e08546a32970e3fc20c60d0b9e = L.marker(
+                [47.05572851021038, 6.7469768705589335],
+                {
+}
+            ).addTo(map_4a6a2a5ad52e2b1f6e1cb061794f1509);
+        
+    
+            var div_icon_891b8f45c7baf7655cefdecd7ec4ce7e = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:9px;font-weight:600;color:#222;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 2px #fff;white-space:nowrap;\"\u003eLe Locle\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_d1dcb8e08546a32970e3fc20c60d0b9e.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_d1dcb8e08546a32970e3fc20c60d0b9e.setIcon(div_icon_891b8f45c7baf7655cefdecd7ec4ce7e);
+            
+    
+            var marker_6e5034c25265cb231b26ef93027bcd27 = L.marker(
+                [46.99834156077762, 6.732157502987755],
+                {
+}
+            ).addTo(map_4a6a2a5ad52e2b1f6e1cb061794f1509);
+        
+    
+            var div_icon_c7e4060aed300b6a384f33fe5a454ee5 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:9px;font-weight:600;color:#222;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 2px #fff;white-space:nowrap;\"\u003eLes Ponts-de-Martel\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_6e5034c25265cb231b26ef93027bcd27.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_6e5034c25265cb231b26ef93027bcd27.setIcon(div_icon_c7e4060aed300b6a384f33fe5a454ee5);
+            
+    
+            var marker_af60ad3c94ba41e43be77e8089531996 = L.marker(
+                [47.03276131811936, 7.018429797045089],
+                {
+}
+            ).addTo(map_4a6a2a5ad52e2b1f6e1cb061794f1509);
+        
+    
+            var div_icon_cfafd475d00a4835ee270894e2198e56 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:9px;font-weight:600;color:#222;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 2px #fff;white-space:nowrap;\"\u003eCornaux\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_af60ad3c94ba41e43be77e8089531996.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_af60ad3c94ba41e43be77e8089531996.setIcon(div_icon_cfafd475d00a4835ee270894e2198e56);
+            
+    
+            var marker_b52c974f5bb2b0beca5d4cac1d00d28d = L.marker(
+                [47.05148370175021, 7.032592711925542],
+                {
+}
+            ).addTo(map_4a6a2a5ad52e2b1f6e1cb061794f1509);
+        
+    
+            var div_icon_c2964837b1db307cf4b6c374d9d0e48b = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:9px;font-weight:600;color:#222;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 2px #fff;white-space:nowrap;\"\u003eCressier\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_b52c974f5bb2b0beca5d4cac1d00d28d.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_b52c974f5bb2b0beca5d4cac1d00d28d.setIcon(div_icon_c2964837b1db307cf4b6c374d9d0e48b);
+            
+    
+            var marker_1b50603beca4eef7355150f30177fe69 = L.marker(
+                [47.07253725977431, 7.010679407956048],
+                {
+}
+            ).addTo(map_4a6a2a5ad52e2b1f6e1cb061794f1509);
+        
+    
+            var div_icon_260f03bac32b156f52c476e66892264b = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:9px;font-weight:600;color:#222;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 2px #fff;white-space:nowrap;\"\u003eEnges\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_1b50603beca4eef7355150f30177fe69.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_1b50603beca4eef7355150f30177fe69.setIcon(div_icon_260f03bac32b156f52c476e66892264b);
+            
+    
+            var marker_8c24ee0dafad57767e7a1c94dd8af26c = L.marker(
+                [47.013383305466014, 6.972751769385173],
+                {
+}
+            ).addTo(map_4a6a2a5ad52e2b1f6e1cb061794f1509);
+        
+    
+            var div_icon_f8d9a0e6d45a8ac838aa3df1135898ed = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:9px;font-weight:600;color:#222;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 2px #fff;white-space:nowrap;\"\u003eHauterive\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_8c24ee0dafad57767e7a1c94dd8af26c.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_8c24ee0dafad57767e7a1c94dd8af26c.setIcon(div_icon_f8d9a0e6d45a8ac838aa3df1135898ed);
+            
+    
+            var marker_557ffe516873b94690f63f8e078572f5 = L.marker(
+                [47.063012534842144, 7.062398018548707],
+                {
+}
+            ).addTo(map_4a6a2a5ad52e2b1f6e1cb061794f1509);
+        
+    
+            var div_icon_5220ffba7040cea9333276aac2df8c75 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:9px;font-weight:600;color:#222;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 2px #fff;white-space:nowrap;\"\u003eLe Landeron\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_557ffe516873b94690f63f8e078572f5.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_557ffe516873b94690f63f8e078572f5.setIcon(div_icon_5220ffba7040cea9333276aac2df8c75);
+            
+    
+            var marker_e7b7096a42fc2b4fc4017747194c8093 = L.marker(
+                [47.091458384103916, 7.052183201727985],
+                {
+}
+            ).addTo(map_4a6a2a5ad52e2b1f6e1cb061794f1509);
+        
+    
+            var div_icon_86fcc22454a0fb7eb15d2cb178d8e1d2 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:9px;font-weight:600;color:#222;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 2px #fff;white-space:nowrap;\"\u003eLigni\u00e8res\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_e7b7096a42fc2b4fc4017747194c8093.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_e7b7096a42fc2b4fc4017747194c8093.setIcon(div_icon_86fcc22454a0fb7eb15d2cb178d8e1d2);
+            
+    
+            var marker_0d3e85281650ab655fee03eaa933392e = L.marker(
+                [47.0201480470261, 6.946821915713411],
+                {
+}
+            ).addTo(map_4a6a2a5ad52e2b1f6e1cb061794f1509);
+        
+    
+            var div_icon_9b2083b5951d313e76c78ba9753a2b50 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:9px;font-weight:600;color:#222;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 2px #fff;white-space:nowrap;\"\u003eNeuch\u00e2tel\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_0d3e85281650ab655fee03eaa933392e.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_0d3e85281650ab655fee03eaa933392e.setIcon(div_icon_9b2083b5951d313e76c78ba9753a2b50);
+            
+    
+            var marker_50102897099b488e74e441ce5b9838fa = L.marker(
+                [47.033643266761345, 6.985928007375703],
+                {
+}
+            ).addTo(map_4a6a2a5ad52e2b1f6e1cb061794f1509);
+        
+    
+            var div_icon_63b38097b2a4bd36df17cdeede7fae95 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:9px;font-weight:600;color:#222;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 2px #fff;white-space:nowrap;\"\u003eSt-Blaise\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_50102897099b488e74e441ce5b9838fa.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_50102897099b488e74e441ce5b9838fa.setIcon(div_icon_63b38097b2a4bd36df17cdeede7fae95);
+            
+    
+            var marker_baa8e53474a46a4f5a40f4411a87fea1 = L.marker(
+                [47.017179372791404, 7.021439368623476],
+                {
+}
+            ).addTo(map_4a6a2a5ad52e2b1f6e1cb061794f1509);
+        
+    
+            var div_icon_66ecdf4f8ed41f0cd4837238aff70d9e = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:9px;font-weight:600;color:#222;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 2px #fff;white-space:nowrap;\"\u003eLa T\u00e8ne\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_baa8e53474a46a4f5a40f4411a87fea1.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_baa8e53474a46a4f5a40f4411a87fea1.setIcon(div_icon_66ecdf4f8ed41f0cd4837238aff70d9e);
+            
+    
+            var marker_becb405dfc5814f90fc08c02e07498f4 = L.marker(
+                [47.05286424126392, 6.907395314556586],
+                {
+}
+            ).addTo(map_4a6a2a5ad52e2b1f6e1cb061794f1509);
+        
+    
+            var div_icon_c9311a23835b6d8aa0c2dbe3acd4a2b4 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:9px;font-weight:600;color:#222;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 2px #fff;white-space:nowrap;\"\u003eVal-de-Ruz\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_becb405dfc5814f90fc08c02e07498f4.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_becb405dfc5814f90fc08c02e07498f4.setIcon(div_icon_c9311a23835b6d8aa0c2dbe3acd4a2b4);
+            
+    
+            var marker_704e5aaba03e0b33bfe2defb989b62fe = L.marker(
+                [46.86424620281623, 6.489694137884856],
+                {
+}
+            ).addTo(map_4a6a2a5ad52e2b1f6e1cb061794f1509);
+        
+    
+            var div_icon_9adce4a2fde05ed444319111f14ca4a0 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:9px;font-weight:600;color:#222;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 2px #fff;white-space:nowrap;\"\u003eLa C\u00f4te-aux-F\u00e9es\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_704e5aaba03e0b33bfe2defb989b62fe.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_704e5aaba03e0b33bfe2defb989b62fe.setIcon(div_icon_9adce4a2fde05ed444319111f14ca4a0);
+            
+    
+            var marker_32db0dcf7dfcf9e4f257470a317c2154 = L.marker(
+                [46.914207355385145, 6.472466165408209],
+                {
+}
+            ).addTo(map_4a6a2a5ad52e2b1f6e1cb061794f1509);
+        
+    
+            var div_icon_a931a6e2636a46c0916049ed3c50fd31 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:9px;font-weight:600;color:#222;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 2px #fff;white-space:nowrap;\"\u003eLes Verri\u00e8res\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_32db0dcf7dfcf9e4f257470a317c2154.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_32db0dcf7dfcf9e4f257470a317c2154.setIcon(div_icon_a931a6e2636a46c0916049ed3c50fd31);
+            
+    
+            var marker_486b32701537ea4c26c6f36dde370e22 = L.marker(
+                [46.9154621611971, 6.579423611811063],
+                {
+}
+            ).addTo(map_4a6a2a5ad52e2b1f6e1cb061794f1509);
+        
+    
+            var div_icon_5d2b2b48192db6b929c72c1974ef9fab = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:9px;font-weight:600;color:#222;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 2px #fff;white-space:nowrap;\"\u003eVal-de-Travers\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_486b32701537ea4c26c6f36dde370e22.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_486b32701537ea4c26c6f36dde370e22.setIcon(div_icon_5d2b2b48192db6b929c72c1974ef9fab);
+            
+    
+            map_4a6a2a5ad52e2b1f6e1cb061794f1509.fitBounds(
+                [[46.846531848881604, 6.4327499980916], [47.16562258240647, 7.0885083572843595]],
+                {"padding": [20, 20]}
+            );
+        
+</script>
+</html>

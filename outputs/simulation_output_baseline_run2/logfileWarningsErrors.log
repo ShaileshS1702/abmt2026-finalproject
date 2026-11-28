@@ -1,0 +1,158 @@
+2026-11-28T09:24:58,579  WARN EqasimRaptorUtils:49 Setting 'other' routing cost for following modes: funicular, ferry
+2026-11-28T09:24:58,894  WARN TurnRestrictionsContext:144 No mode was specified, merging available DisallowedNextLinks from all modes.
+2026-11-28T09:24:58,894  WARN TurnRestrictionsContext:145 This could result in a graph that is more restrictive than meant to be for routing.
+2026-11-28T09:24:59,058  WARN TurnRestrictionsContext:144 No mode was specified, merging available DisallowedNextLinks from all modes.
+2026-11-28T09:24:59,058  WARN TurnRestrictionsContext:145 This could result in a graph that is more restrictive than meant to be for routing.
+2026-11-28T09:24:59,281  WARN TurnRestrictionsContext:144 No mode was specified, merging available DisallowedNextLinks from all modes.
+2026-11-28T09:24:59,281  WARN TurnRestrictionsContext:145 This could result in a graph that is more restrictive than meant to be for routing.
+2026-11-28T09:25:01,643  WARN AbstractQNetsimEngine:116 Seep mode(s) [bike] does not take storage space thus only considered for flow capacities.
+2026-11-28T09:25:01,683  WARN QueueWithBuffer:504 Link pt_1498897_8509016 too small: enlarge storage capacity from: 16.738284393298567 Vehicles to: 39.21928761308522 Vehicles.  This is not fatal, but modifies the traffic flow dynamics.
+2026-11-28T09:25:01,683  WARN QueueWithBuffer:504 Link pt_1498897_8571825 too small: enlarge storage capacity from: 7.6952531002793405 Vehicles to: 18.030661775359274 Vehicles.  This is not fatal, but modifies the traffic flow dynamics.
+2026-11-28T09:25:01,683  WARN QueueWithBuffer:504 Link pt_1536979_8583701 too small: enlarge storage capacity from: 62.05644985184745 Vehicles to: 145.40377602623474 Vehicles.  This is not fatal, but modifies the traffic flow dynamics.
+2026-11-28T09:25:01,683  WARN QueueWithBuffer:504 Link pt_1536980_8571818 too small: enlarge storage capacity from: 13.779369700818789 Vehicles to: 32.28628757435909 Vehicles.  This is not fatal, but modifies the traffic flow dynamics.
+2026-11-28T09:25:01,683  WARN QueueWithBuffer:504 Link pt_1536983_8571818 too small: enlarge storage capacity from: 52.739338746680005 Vehicles to: 123.57295683529483 Vehicles.  This is not fatal, but modifies the traffic flow dynamics.
+2026-11-28T09:25:01,683  WARN QueueWithBuffer:504 Link pt_1536984_8507922 too small: enlarge storage capacity from: 13.917247066046682 Vehicles to: 32.609346492175796 Vehicles.  This is not fatal, but modifies the traffic flow dynamics.
+2026-11-28T09:25:01,683  WARN QueueWithBuffer:504 Link pt_1569340_8593719:0:10000 too small: enlarge storage capacity from: 4.806190279263483 Vehicles to: 11.26133087815834 Vehicles.  This is not fatal, but modifies the traffic flow dynamics.
+2026-11-28T09:25:01,683  WARN QueueWithBuffer:504 Link pt_1762630_8571821 too small: enlarge storage capacity from: 19.470743352935855 Vehicles to: 45.62168174804637 Vehicles.  This is not fatal, but modifies the traffic flow dynamics.
+2026-11-28T09:25:01,683  WARN QueueWithBuffer:504 Link pt_1762630_8583701 too small: enlarge storage capacity from: 17.308801452073897 Vehicles to: 40.556059775066146 Vehicles.  This is not fatal, but modifies the traffic flow dynamics.
+2026-11-28T09:25:01,683  WARN QueueWithBuffer:504 Link pt_181897_8571843 too small: enlarge storage capacity from: 14.250140596112766 Vehicles to: 33.38934561236185 Vehicles.  This is not fatal, but modifies the traffic flow dynamics.
+2026-11-28T09:25:01,683  WARN QueueWithBuffer:504 Link pt_1861413_8571831 too small: enlarge storage capacity from: 16.118600839447726 Vehicles to: 37.76731398445545 Vehicles.  This is not fatal, but modifies the traffic flow dynamics.
+2026-11-28T09:25:01,683  WARN QueueWithBuffer:507 Additional warnings of this type are suppressed.
+2026-11-28T09:25:01,745  WARN PopulationAgentSource:177  Future occurences of this logging statement are suppressed.
+2026-11-28T09:25:01,984 ERROR BasicPlanAgentImpl:187 last activity of person driver agent id freight_7629 has end time < infty; setting it to infty
+2026-11-28T09:25:01,984 ERROR BasicPlanAgentImpl:188  This message given only once.
+2026-11-28T09:25:16,335  WARN CharyparNagelActivityScoring:271 The first and the last activity do not have the same type. 
+2026-11-28T09:25:16,335  WARN CharyparNagelActivityScoring:272 Will score the first activity from midnight to its end, and the last activity from its start to midnight.
+2026-11-28T09:25:16,335  WARN CharyparNagelActivityScoring:273 Because of the nonlinear function, this is not the same as scoring from start to end.
+2026-11-28T09:25:16,336  WARN CharyparNagelActivityScoring:274 first activity: act [type=outside][coord=[x=2525272.613404984 | y=1194864.045262059]][linkId=1397109][startTime=undefined][endTime=23:13:41][duration=undefined][facilityId=outside_13]
+2026-11-28T09:25:16,336  WARN CharyparNagelActivityScoring:275 last activity: act [type=work][coord=[x=2534717.0 | y=1194988.0]][linkId=1047550][startTime=23:27:32][endTime=undefined][duration=undefined][facilityId=CH_STATENT_773720556194]
+2026-11-28T09:25:16,336  WARN CharyparNagelActivityScoring:276 This may also happen when plans are not completed when the simulation ends.
+2026-11-28T09:25:16,336  WARN CharyparNagelActivityScoring:278 Additional warnings of this type are suppressed.
+2026-11-28T09:25:25,112  WARN CoordUtils:393 Mix of 2D / 3D coordinates. Assuming 2D only.
+ This message given only once.
+2026-11-28T09:25:25,112  WARN CoordUtils:393 Mix of 2D / 3D coordinates. Assuming 2D only.
+ This message given only once.
+2026-11-28T09:25:25,113  WARN CoordUtils:393 Mix of 2D / 3D coordinates. Assuming 2D only.
+ This message given only once.
+2026-11-28T09:25:25,113  WARN CoordUtils:393 Mix of 2D / 3D coordinates. Assuming 2D only.
+ This message given only once.
+2026-11-28T09:25:32,762  WARN AbstractQNetsimEngine:116 Seep mode(s) [bike] does not take storage space thus only considered for flow capacities.
+2026-11-28T09:25:32,819  WARN PopulationAgentSource:177  Future occurences of this logging statement are suppressed.
+2026-11-28T09:25:54,863  WARN AbstractQNetsimEngine:116 Seep mode(s) [bike] does not take storage space thus only considered for flow capacities.
+2026-11-28T09:25:54,926  WARN PopulationAgentSource:177  Future occurences of this logging statement are suppressed.
+2026-11-28T09:26:12,662  WARN AbstractQNetsimEngine:116 Seep mode(s) [bike] does not take storage space thus only considered for flow capacities.
+2026-11-28T09:26:12,702  WARN PopulationAgentSource:177  Future occurences of this logging statement are suppressed.
+2026-11-28T09:26:30,423  WARN AbstractQNetsimEngine:116 Seep mode(s) [bike] does not take storage space thus only considered for flow capacities.
+2026-11-28T09:26:30,460  WARN PopulationAgentSource:177  Future occurences of this logging statement are suppressed.
+2026-11-28T09:26:44,732  WARN AbstractQNetsimEngine:116 Seep mode(s) [bike] does not take storage space thus only considered for flow capacities.
+2026-11-28T09:26:44,766  WARN PopulationAgentSource:177  Future occurences of this logging statement are suppressed.
+2026-11-28T09:26:58,582  WARN AbstractQNetsimEngine:116 Seep mode(s) [bike] does not take storage space thus only considered for flow capacities.
+2026-11-28T09:26:58,628  WARN PopulationAgentSource:177  Future occurences of this logging statement are suppressed.
+2026-11-28T09:27:12,613  WARN AbstractQNetsimEngine:116 Seep mode(s) [bike] does not take storage space thus only considered for flow capacities.
+2026-11-28T09:27:12,643  WARN PopulationAgentSource:177  Future occurences of this logging statement are suppressed.
+2026-11-28T09:27:26,146  WARN AbstractQNetsimEngine:116 Seep mode(s) [bike] does not take storage space thus only considered for flow capacities.
+2026-11-28T09:27:26,185  WARN PopulationAgentSource:177  Future occurences of this logging statement are suppressed.
+2026-11-28T09:27:39,266  WARN AbstractQNetsimEngine:116 Seep mode(s) [bike] does not take storage space thus only considered for flow capacities.
+2026-11-28T09:27:39,296  WARN PopulationAgentSource:177  Future occurences of this logging statement are suppressed.
+2026-11-28T09:27:53,607  WARN AbstractQNetsimEngine:116 Seep mode(s) [bike] does not take storage space thus only considered for flow capacities.
+2026-11-28T09:27:53,638  WARN PopulationAgentSource:177  Future occurences of this logging statement are suppressed.
+2026-11-28T09:28:08,267  WARN AbstractQNetsimEngine:116 Seep mode(s) [bike] does not take storage space thus only considered for flow capacities.
+2026-11-28T09:28:08,301  WARN PopulationAgentSource:177  Future occurences of this logging statement are suppressed.
+2026-11-28T09:28:22,256  WARN AbstractQNetsimEngine:116 Seep mode(s) [bike] does not take storage space thus only considered for flow capacities.
+2026-11-28T09:28:22,290  WARN PopulationAgentSource:177  Future occurences of this logging statement are suppressed.
+2026-11-28T09:28:35,804  WARN AbstractQNetsimEngine:116 Seep mode(s) [bike] does not take storage space thus only considered for flow capacities.
+2026-11-28T09:28:35,835  WARN PopulationAgentSource:177  Future occurences of this logging statement are suppressed.
+2026-11-28T09:28:49,015  WARN AbstractQNetsimEngine:116 Seep mode(s) [bike] does not take storage space thus only considered for flow capacities.
+2026-11-28T09:28:49,045  WARN PopulationAgentSource:177  Future occurences of this logging statement are suppressed.
+2026-11-28T09:29:03,870  WARN AbstractQNetsimEngine:116 Seep mode(s) [bike] does not take storage space thus only considered for flow capacities.
+2026-11-28T09:29:03,901  WARN PopulationAgentSource:177  Future occurences of this logging statement are suppressed.
+2026-11-28T09:29:16,711  WARN AbstractQNetsimEngine:116 Seep mode(s) [bike] does not take storage space thus only considered for flow capacities.
+2026-11-28T09:29:16,741  WARN PopulationAgentSource:177  Future occurences of this logging statement are suppressed.
+2026-11-28T09:29:29,913  WARN AbstractQNetsimEngine:116 Seep mode(s) [bike] does not take storage space thus only considered for flow capacities.
+2026-11-28T09:29:29,945  WARN PopulationAgentSource:177  Future occurences of this logging statement are suppressed.
+2026-11-28T09:29:42,435  WARN AbstractQNetsimEngine:116 Seep mode(s) [bike] does not take storage space thus only considered for flow capacities.
+2026-11-28T09:29:42,469  WARN PopulationAgentSource:177  Future occurences of this logging statement are suppressed.
+2026-11-28T09:29:55,182  WARN AbstractQNetsimEngine:116 Seep mode(s) [bike] does not take storage space thus only considered for flow capacities.
+2026-11-28T09:29:55,218  WARN PopulationAgentSource:177  Future occurences of this logging statement are suppressed.
+2026-11-28T09:30:08,139  WARN AbstractQNetsimEngine:116 Seep mode(s) [bike] does not take storage space thus only considered for flow capacities.
+2026-11-28T09:30:08,176  WARN PopulationAgentSource:177  Future occurences of this logging statement are suppressed.
+2026-11-28T09:30:20,333  WARN AbstractQNetsimEngine:116 Seep mode(s) [bike] does not take storage space thus only considered for flow capacities.
+2026-11-28T09:30:20,362  WARN PopulationAgentSource:177  Future occurences of this logging statement are suppressed.
+2026-11-28T09:30:32,824  WARN AbstractQNetsimEngine:116 Seep mode(s) [bike] does not take storage space thus only considered for flow capacities.
+2026-11-28T09:30:32,864  WARN PopulationAgentSource:177  Future occurences of this logging statement are suppressed.
+2026-11-28T09:30:45,795  WARN AbstractQNetsimEngine:116 Seep mode(s) [bike] does not take storage space thus only considered for flow capacities.
+2026-11-28T09:30:45,827  WARN PopulationAgentSource:177  Future occurences of this logging statement are suppressed.
+2026-11-28T09:30:58,572  WARN AbstractQNetsimEngine:116 Seep mode(s) [bike] does not take storage space thus only considered for flow capacities.
+2026-11-28T09:30:58,618  WARN PopulationAgentSource:177  Future occurences of this logging statement are suppressed.
+2026-11-28T09:31:11,132  WARN AbstractQNetsimEngine:116 Seep mode(s) [bike] does not take storage space thus only considered for flow capacities.
+2026-11-28T09:31:11,177  WARN PopulationAgentSource:177  Future occurences of this logging statement are suppressed.
+2026-11-28T09:31:24,263  WARN AbstractQNetsimEngine:116 Seep mode(s) [bike] does not take storage space thus only considered for flow capacities.
+2026-11-28T09:31:24,301  WARN PopulationAgentSource:177  Future occurences of this logging statement are suppressed.
+2026-11-28T09:31:37,246  WARN AbstractQNetsimEngine:116 Seep mode(s) [bike] does not take storage space thus only considered for flow capacities.
+2026-11-28T09:31:37,287  WARN PopulationAgentSource:177  Future occurences of this logging statement are suppressed.
+2026-11-28T09:31:51,496  WARN AbstractQNetsimEngine:116 Seep mode(s) [bike] does not take storage space thus only considered for flow capacities.
+2026-11-28T09:31:51,528  WARN PopulationAgentSource:177  Future occurences of this logging statement are suppressed.
+2026-11-28T09:32:04,777  WARN AbstractQNetsimEngine:116 Seep mode(s) [bike] does not take storage space thus only considered for flow capacities.
+2026-11-28T09:32:04,814  WARN PopulationAgentSource:177  Future occurences of this logging statement are suppressed.
+2026-11-28T09:32:18,401  WARN AbstractQNetsimEngine:116 Seep mode(s) [bike] does not take storage space thus only considered for flow capacities.
+2026-11-28T09:32:18,439  WARN PopulationAgentSource:177  Future occurences of this logging statement are suppressed.
+2026-11-28T09:32:32,475  WARN AbstractQNetsimEngine:116 Seep mode(s) [bike] does not take storage space thus only considered for flow capacities.
+2026-11-28T09:32:32,504  WARN PopulationAgentSource:177  Future occurences of this logging statement are suppressed.
+2026-11-28T09:32:44,946  WARN AbstractQNetsimEngine:116 Seep mode(s) [bike] does not take storage space thus only considered for flow capacities.
+2026-11-28T09:32:44,982  WARN PopulationAgentSource:177  Future occurences of this logging statement are suppressed.
+2026-11-28T09:32:57,637  WARN AbstractQNetsimEngine:116 Seep mode(s) [bike] does not take storage space thus only considered for flow capacities.
+2026-11-28T09:32:57,675  WARN PopulationAgentSource:177  Future occurences of this logging statement are suppressed.
+2026-11-28T09:33:10,410  WARN AbstractQNetsimEngine:116 Seep mode(s) [bike] does not take storage space thus only considered for flow capacities.
+2026-11-28T09:33:10,443  WARN PopulationAgentSource:177  Future occurences of this logging statement are suppressed.
+2026-11-28T09:33:22,317  WARN AbstractQNetsimEngine:116 Seep mode(s) [bike] does not take storage space thus only considered for flow capacities.
+2026-11-28T09:33:22,348  WARN PopulationAgentSource:177  Future occurences of this logging statement are suppressed.
+2026-11-28T09:33:34,367  WARN AbstractQNetsimEngine:116 Seep mode(s) [bike] does not take storage space thus only considered for flow capacities.
+2026-11-28T09:33:34,396  WARN PopulationAgentSource:177  Future occurences of this logging statement are suppressed.
+2026-11-28T09:33:46,456  WARN AbstractQNetsimEngine:116 Seep mode(s) [bike] does not take storage space thus only considered for flow capacities.
+2026-11-28T09:33:46,500  WARN PopulationAgentSource:177  Future occurences of this logging statement are suppressed.
+2026-11-28T09:33:59,083  WARN AbstractQNetsimEngine:116 Seep mode(s) [bike] does not take storage space thus only considered for flow capacities.
+2026-11-28T09:33:59,115  WARN PopulationAgentSource:177  Future occurences of this logging statement are suppressed.
+2026-11-28T09:34:11,280  WARN AbstractQNetsimEngine:116 Seep mode(s) [bike] does not take storage space thus only considered for flow capacities.
+2026-11-28T09:34:11,309  WARN PopulationAgentSource:177  Future occurences of this logging statement are suppressed.
+2026-11-28T09:34:23,484  WARN AbstractQNetsimEngine:116 Seep mode(s) [bike] does not take storage space thus only considered for flow capacities.
+2026-11-28T09:34:23,515  WARN PopulationAgentSource:177  Future occurences of this logging statement are suppressed.
+2026-11-28T09:34:37,284  WARN AbstractQNetsimEngine:116 Seep mode(s) [bike] does not take storage space thus only considered for flow capacities.
+2026-11-28T09:34:37,320  WARN PopulationAgentSource:177  Future occurences of this logging statement are suppressed.
+2026-11-28T09:34:49,923  WARN AbstractQNetsimEngine:116 Seep mode(s) [bike] does not take storage space thus only considered for flow capacities.
+2026-11-28T09:34:49,963  WARN PopulationAgentSource:177  Future occurences of this logging statement are suppressed.
+2026-11-28T09:35:02,580  WARN AbstractQNetsimEngine:116 Seep mode(s) [bike] does not take storage space thus only considered for flow capacities.
+2026-11-28T09:35:02,611  WARN PopulationAgentSource:177  Future occurences of this logging statement are suppressed.
+2026-11-28T09:35:14,850  WARN AbstractQNetsimEngine:116 Seep mode(s) [bike] does not take storage space thus only considered for flow capacities.
+2026-11-28T09:35:14,890  WARN PopulationAgentSource:177  Future occurences of this logging statement are suppressed.
+2026-11-28T09:35:27,268  WARN AbstractQNetsimEngine:116 Seep mode(s) [bike] does not take storage space thus only considered for flow capacities.
+2026-11-28T09:35:27,313  WARN PopulationAgentSource:177  Future occurences of this logging statement are suppressed.
+2026-11-28T09:35:41,575  WARN AbstractQNetsimEngine:116 Seep mode(s) [bike] does not take storage space thus only considered for flow capacities.
+2026-11-28T09:35:41,623  WARN PopulationAgentSource:177  Future occurences of this logging statement are suppressed.
+2026-11-28T09:35:56,744  WARN AbstractQNetsimEngine:116 Seep mode(s) [bike] does not take storage space thus only considered for flow capacities.
+2026-11-28T09:35:56,799  WARN PopulationAgentSource:177  Future occurences of this logging statement are suppressed.
+2026-11-28T09:36:11,035  WARN AbstractQNetsimEngine:116 Seep mode(s) [bike] does not take storage space thus only considered for flow capacities.
+2026-11-28T09:36:11,065  WARN PopulationAgentSource:177  Future occurences of this logging statement are suppressed.
+2026-11-28T09:36:26,213  WARN AbstractQNetsimEngine:116 Seep mode(s) [bike] does not take storage space thus only considered for flow capacities.
+2026-11-28T09:36:26,266  WARN PopulationAgentSource:177  Future occurences of this logging statement are suppressed.
+2026-11-28T09:36:39,125  WARN AbstractQNetsimEngine:116 Seep mode(s) [bike] does not take storage space thus only considered for flow capacities.
+2026-11-28T09:36:39,157  WARN PopulationAgentSource:177  Future occurences of this logging statement are suppressed.
+2026-11-28T09:36:51,959  WARN AbstractQNetsimEngine:116 Seep mode(s) [bike] does not take storage space thus only considered for flow capacities.
+2026-11-28T09:36:51,995  WARN PopulationAgentSource:177  Future occurences of this logging statement are suppressed.
+2026-11-28T09:37:06,493  WARN AbstractQNetsimEngine:116 Seep mode(s) [bike] does not take storage space thus only considered for flow capacities.
+2026-11-28T09:37:06,523  WARN PopulationAgentSource:177  Future occurences of this logging statement are suppressed.
+2026-11-28T09:37:18,538  WARN AbstractQNetsimEngine:116 Seep mode(s) [bike] does not take storage space thus only considered for flow capacities.
+2026-11-28T09:37:18,592  WARN PopulationAgentSource:177  Future occurences of this logging statement are suppressed.
+2026-11-28T09:37:32,173  WARN AbstractQNetsimEngine:116 Seep mode(s) [bike] does not take storage space thus only considered for flow capacities.
+2026-11-28T09:37:32,212  WARN PopulationAgentSource:177  Future occurences of this logging statement are suppressed.
+2026-11-28T09:37:45,969  WARN AbstractQNetsimEngine:116 Seep mode(s) [bike] does not take storage space thus only considered for flow capacities.
+2026-11-28T09:37:46,004  WARN PopulationAgentSource:177  Future occurences of this logging statement are suppressed.
+2026-11-28T09:37:59,626  WARN AbstractQNetsimEngine:116 Seep mode(s) [bike] does not take storage space thus only considered for flow capacities.
+2026-11-28T09:37:59,665  WARN PopulationAgentSource:177  Future occurences of this logging statement are suppressed.
+2026-11-28T09:38:13,977  WARN AbstractQNetsimEngine:116 Seep mode(s) [bike] does not take storage space thus only considered for flow capacities.
+2026-11-28T09:38:14,015  WARN PopulationAgentSource:177  Future occurences of this logging statement are suppressed.
+2026-11-28T09:38:27,310  WARN AbstractQNetsimEngine:116 Seep mode(s) [bike] does not take storage space thus only considered for flow capacities.
+2026-11-28T09:38:27,346  WARN PopulationAgentSource:177  Future occurences of this logging statement are suppressed.
+2026-11-28T09:38:41,924  WARN AbstractQNetsimEngine:116 Seep mode(s) [bike] does not take storage space thus only considered for flow capacities.
+2026-11-28T09:38:41,957  WARN PopulationAgentSource:177  Future occurences of this logging statement are suppressed.
+2026-11-28T09:38:54,390  WARN AbstractQNetsimEngine:116 Seep mode(s) [bike] does not take storage space thus only considered for flow capacities.
+2026-11-28T09:38:54,436  WARN PopulationAgentSource:177  Future occurences of this logging statement are suppressed.

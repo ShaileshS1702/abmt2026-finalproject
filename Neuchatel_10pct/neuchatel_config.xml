@@ -137,7 +137,7 @@
 		<!-- Default=0. First Iteration of a simulation. -->
 		<param name="firstIteration" value="0"/>
 		<!-- Default=1000. Last Iteration of a simulation. -->
-		<param name="lastIteration" value="140"/>
+		<param name="lastIteration" value="60"/>
 		<!-- Defines in which iterations the legDurations analysis is run (iterationNumber % interval == 0). Use 0 to disable this analysis. -->
 		<param name="legDurationsInterval" value="1"/>
 		<!-- Defines in which iterations the legHistogram analysis is run (iterationNumber % interval == 0). Use 0 to disable this analysis. -->
@@ -148,7 +148,7 @@
 		Depending on the chosen mobsim, you'll have to add additional config modules to configure the corresponding mobsim.
 		For 'qsim', add a module 'qsim' to the config. -->
 		<param name="mobsim" value="qsim"/>
-		<param name="outputDirectory" value="simulation_output_calibrated"/>
+		<param name="outputDirectory" value="output/simulation_output"/>
 		<!-- Possible values: failIfDirectoryExists,overwriteExistingFiles,deleteDirectoryIfExists -->
 		<param name="overwriteFiles" value="deleteDirectoryIfExists"/>
 		<!-- The type of routing (least cost path) algorithm used, may have the values: [Dijkstra, AStarLandmarks, SpeedyALT] -->
@@ -293,7 +293,7 @@
 		</module>
 	<module name="eqasim:alphaCalibration">
 		<!-- Whether to activate the alpha calibrator (default: false) -->
-		<param name="activate" value="true"/>
+		<param name="activate" value="false"/>
 		<!-- Beta parameter for the alpha calibrator (default: 0.5, used as: alpha_i = beta * alpha_i + (1 - beta) * alpha_i_1) -->
 		<param name="beta" value="0.2"/>
 		<!-- Target mode share for biking -->
