@@ -232,7 +232,6 @@ public class SwissCarDetailedUtilityEstimator extends CarUtilityEstimator {
         utility += estimateCantonUtility(person);
         // city specific
         utility += estimateBigCitiesUtility(trip);
-        utility += -500.0;
         // agent specific (this is 0 for no, it could be used for calibration at some point)
         utility += estimateAgentUtility(person);
 

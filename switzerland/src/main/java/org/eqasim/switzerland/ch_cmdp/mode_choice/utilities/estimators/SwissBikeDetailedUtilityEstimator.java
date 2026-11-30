@@ -52,10 +52,6 @@ public class SwissBikeDetailedUtilityEstimator extends BikeUtilityEstimator {
         return parameters.bike.betaAge_u * Math.max(0.0, personVariables.age_a - 17) / parameters.ageScale_year;
     }
 
-    protected double estimateTestAgeUtility(SwissPersonVariables personVariables) {
-       return (personVariables.age_a == 18) ? -100.0 : (personVariables.age_a == 19) ? 0.0 : 0.0;
-    }
-
     protected double estimateSexUtility(SwissPersonVariables personVariables) {
         return personVariables.sex==1 ? parameters.bike.betaSex_u :0.0;
     }
@@ -78,7 +74,6 @@ public class SwissBikeDetailedUtilityEstimator extends BikeUtilityEstimator {
         return Utils.isShortDistanceTrip(trip, parameters)? parameters.bike.betaShortDistance_u :0.0;
     }
     
-
     protected double estimatedLongDistanceUtility(DiscreteModeChoiceTrip trip) {
         return Utils.isLongDistanceTrip(trip, parameters)? parameters.bike.betaLongDistance_u :0.0;
     }
@@ -156,7 +151,6 @@ public class SwissBikeDetailedUtilityEstimator extends BikeUtilityEstimator {
         // person attributes
         utility += estimateAgeUtility(personVariables);
         utility += estimateSexUtility(personVariables);
-        utility += estimateTestAgeUtility(personVariables);
         utility += estimateRetiredUtility(personVariables);
         utility += estimateJuniorUtility(personVariables);
         utility += estimateLowIncomeUtility(personVariables);
