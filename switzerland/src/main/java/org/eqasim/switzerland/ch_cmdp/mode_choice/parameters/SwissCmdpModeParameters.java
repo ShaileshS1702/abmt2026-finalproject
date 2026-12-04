@@ -107,6 +107,8 @@ public class SwissCmdpModeParameters extends SwissModeParameters {
         public double urbancoreParkingSearchDuration_min = 0.0;
         public double urbanParkingSearchDuration_min = 0.0;
         public double suburbanParkingSearchDuration_min = 0.0;
+        public double ruralParkingSearchDuration_min = 0.0;
+        public double workSearchRatio = 0.0;
     }
 
     public static class SwissPTParameters {
@@ -345,6 +347,9 @@ public class SwissCmdpModeParameters extends SwissModeParameters {
         parameters.parking.urbancoreParkingSearchDuration_min = 3.0;
         parameters.parking.urbanParkingSearchDuration_min = 2.5;
         parameters.parking.suburbanParkingSearchDuration_min = 1.5;
+        parameters.parking.ruralParkingSearchDuration_min = 0.0;
+
+        parameters.parking.workSearchRatio = 1.0; //how much of normal parking search time, 
         // swissCanton
         parameters.swissCanton.car = new HashMap<String, Double>() {{
             put("solothurn", -0.2951613221601043);
