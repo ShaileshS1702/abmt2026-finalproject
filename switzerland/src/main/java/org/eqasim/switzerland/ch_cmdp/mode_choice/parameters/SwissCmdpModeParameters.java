@@ -344,12 +344,13 @@ public class SwissCmdpModeParameters extends SwissModeParameters {
         parameters.cp.betaVeryLongDistance_u = -0.5197332032992993;
         parameters.cp.betaDistance_u_km = -0.12015592935907686;
         // parking
+        
         parameters.parking.urbancoreParkingSearchDuration_min = 3.0;
         parameters.parking.urbanParkingSearchDuration_min = 2.5;
         parameters.parking.suburbanParkingSearchDuration_min = 1.5;
-        parameters.parking.ruralParkingSearchDuration_min = 0.0;
+        parameters.parking.ruralParkingSearchDuration_min = 0.5; //0.5
 
-        parameters.parking.workSearchRatio = 1.0; //how much of normal parking search time, 
+        //parameters.parking.workSearchRatio = 2.0; //how much of normal parking search time, 
         // swissCanton
         parameters.swissCanton.car = new HashMap<String, Double>() {{
             put("solothurn", -0.2951613221601043);

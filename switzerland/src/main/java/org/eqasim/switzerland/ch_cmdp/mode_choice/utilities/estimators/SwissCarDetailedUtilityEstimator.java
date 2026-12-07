@@ -51,16 +51,18 @@ public class SwissCarDetailedUtilityEstimator extends CarUtilityEstimator {
     }
 
     protected double getParkingSearchDuration(DiscreteModeChoiceTrip trip){
-        if (destinationIsHome(trip)){
+        double increase = 1.0;
+        double useRural = 1.0;
+        if (destinationIsHome(trip) || destinationIsWork(trip)){
             return 0.0;
         } else if (destinationIsUrban(trip)) {
-            return parameters.parking.urbanParkingSearchDuration_min * (destinationIsWork(trip) ? parameters.parking.workSearchRatio : 1.0);
+            return parameters.parking.urbanParkingSearchDuration_min * increase;
         } else if (destinationIsUrbanCore(trip)){
-            return parameters.parking.urbancoreParkingSearchDuration_min * (destinationIsWork(trip) ? parameters.parking.workSearchRatio : 1.0);
+            return parameters.parking.urbancoreParkingSearchDuration_min * increase;
         } else if (destinationIsSuburban(trip)){
-            return parameters.parking.suburbanParkingSearchDuration_min * (destinationIsWork(trip) ? parameters.parking.workSearchRatio : 1.0);
+            return parameters.parking.suburbanParkingSearchDuration_min * increase;
         } else if (destinationIsRural(trip)){
-            return parameters.parking.ruralParkingSearchDuration_min * (destinationIsWork(trip) ? parameters.parking.workSearchRatio : 1.0);
+            return parameters.parking.ruralParkingSearchDuration_min * increase * useRural;
         }
         return 0.0;
     }
