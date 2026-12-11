@@ -51,9 +51,9 @@ public class SwissCarDetailedUtilityEstimator extends CarUtilityEstimator {
     }
 
     protected double getParkingSearchDuration(DiscreteModeChoiceTrip trip){
-        double increase = 1.5;
+        double increase = 5;
         double useRural = 0.0;
-        double workReduction = (destinationIsWork(trip) ? 0.25 : 1.0);
+        double workReduction = (destinationIsWork(trip) ? 1.0 : 1.0);
         if (destinationIsHome(trip)){
             return 0.0;
         } else if (destinationIsUrban(trip)) {

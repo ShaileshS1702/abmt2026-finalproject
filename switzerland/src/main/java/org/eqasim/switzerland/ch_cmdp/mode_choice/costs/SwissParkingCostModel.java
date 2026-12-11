@@ -14,8 +14,8 @@ public class SwissParkingCostModel {
 
     public double getParkingPrice_CFH(DiscreteModeChoiceTrip trip, CarVariables variables){
 
-        double startPayHour = 6.0;
-        double endPayHour = 22.0;
+        double startPayHour = 0.0;
+        double endPayHour = 24.0;
         if (Utils.destinationIsNone(trip) || Utils.destinationIsRural(trip) || Utils.destinationIsHome(trip)){
             return 0.0;
         }
@@ -64,11 +64,11 @@ public class SwissParkingCostModel {
 
         double lowOvernightParkingCost_CHF_h = 0.5;
         parkingPrice_CHF += unpaidDuration / 3600.0 * lowOvernightParkingCost_CHF_h;
-        double parkingPriceIncrease = 1.20; // This is a placeholder for any future increase factor
+        double parkingPriceIncrease = 5.0; // This is a placeholder for any future increase factor
         parkingPrice_CHF *= parkingPriceIncrease;
                 // if destination is work, we apply the reduction factor
         if (Utils.destinationIsWork(trip)) {
-            parkingPrice_CHF *= parameters.parkingPriceReductionForWork;
+            //parkingPrice_CHF *= parameters.parkingPriceReductionForWork;
         }
 
         return parkingPrice_CHF;
